@@ -148,7 +148,16 @@ let summaries = [];
 
 if (!reindexRun) {
   summaryFiles = fs.readdirSync(resultsDir).filter(isSummaryFile);
-  zipFiles = fs.readdirSync(resultsDir).filter(f => f.endsWith('.zip'));
+  // ONLY the conformance plan exports — never a release's other
+  // attachments. Wallet-core releases carry the engine-adapter SDK
+  // (an xcframework zip extracting to ~186 MB of static libraries),
+  // verifier-core carries its own binaries; before this filter, the
+  // download-then-extract-everything path accumulated 9.9 GB of them
+  // under <run>/unknown/, crossed GitHub Pages' ~10 GB deployment wall,
+  // and the site errored on every build for a week while the workflow
+  // stayed green. The conformance ZIPs are the only archives the site
+  // renders; everything else is someone's release artifact, not ours.
+  zipFiles = fs.readdirSync(resultsDir).filter(f => f.startsWith('conformance-report-') && f.endsWith('.zip'));
 
   if (summaryFiles.length === 0 && zipFiles.length === 0) {
     console.log('No results to publish');
