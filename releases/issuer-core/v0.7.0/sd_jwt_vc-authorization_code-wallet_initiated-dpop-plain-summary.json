@@ -1,0 +1,169 @@
+{
+  "profile": "issuer-core",
+  "plan": "oid4vci-1_0-issuer-test-plan",
+  "planId": "i3mPjrXOJ35HZ",
+  "variant": "sd_jwt_vc / authorization_code / wallet_initiated / dpop / plain",
+  "timestamp": "2026-12-05T22:49:50.887Z",
+  "planDetailUrl": "https://localhost.emobix.co.uk:8443/plan-detail.html?plan=i3mPjrXOJ35HZ",
+  "total": 14,
+  "passed": 13,
+  "skipped": 1,
+  "failed": 0,
+  "modules": [
+    {
+      "module": "oid4vci-1_0-issuer-metadata-test",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 1,
+        "SUCCESS": 39
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-metadata-test-signed",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 1,
+        "SUCCESS": 40
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 19,
+        "SUCCESS": 122
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow-additional-requests",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 23,
+        "SUCCESS": 189
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow-multiple-clients",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 39,
+        "SUCCESS": 245
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow-skip-notification",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 18,
+        "SUCCESS": 107
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-batch-issuance",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 43,
+        "SUCCESS": 188
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-invalid-nonce",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 10,
+        "SUCCESS": 83
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-invalid-jwt-proof-signature",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 10,
+        "SUCCESS": 84
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-invalid-key-attestation-signature",
+      "status": "FINISHED",
+      "result": "SKIPPED",
+      "passed": false,
+      "conditions": {
+        "INFO": 1,
+        "SUCCESS": 15,
+        "SKIPPED": 1
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-missing-proof",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 10,
+        "SUCCESS": 83
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-unknown-credential-configuration",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 10,
+        "SUCCESS": 84
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-unknown-credential-identifier",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 10,
+        "SUCCESS": 84
+      },
+      "failures": []
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-on-access-token-in-query",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true,
+      "conditions": {
+        "INFO": 20,
+        "SUCCESS": 133
+      },
+      "failures": []
+    }
+  ]
+}
