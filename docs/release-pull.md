@@ -105,6 +105,24 @@ verdict about a tag, and the tag outlives the ephemeral `runs/` collection's
 pruning window (`--max-runs 20`). A PR's results never reach the site: a PR
 is a conversation, not a release — they ride the PR run's artifacts.
 
+### Conformance assets only — the ~10 GB wall
+
+The set is the conformance evidence alone: `conformance-report-*.zip` and
+the summary JSONs. A release's OTHER attachments are **not** downloaded and
+**never** extracted. This is a hard-won rule:
+
+Wallet-core releases carry the engine-adapter SDK — an `xcframework.zip`
+that extracts to ~186 MB of static libraries per release — plus `bindings`,
+an `.aar`/`.pom`. The download loop once took every asset on a release, and
+the extract step unzipped every `.zip` it found (no summary match → profile
+`unknown`). The tree accumulated **9.9 GB of binaries** under
+`releases/<core>/<tag>/unknown/`, crossed GitHub Pages' ~10 GB deployment
+wall, and **every site build errored for a week** — the workflow green, the
+site frozen at the Nov 29 deployment, nothing published since serving. A
+green publish run proves the git push landed, never that the site deployed:
+watch the Pages build (`gh api repos/sirosfoundation/siros-conformance/pages/builds/latest`),
+not the workflow conclusion.
+
 ### Re-publishing a fixed verdict
 
 The pending-check treats `releases/<slug>/<tag>/index.html` as *published*, so
