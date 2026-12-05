@@ -107,6 +107,17 @@ const SIROS_CSS = `
   .cbar-wrap { min-width: 180px; }
 `;
 const PROFILE_LABELS = { 'wallet-vci': 'OID4VCI Wallet', 'wallet-vp': 'OID4VP Wallet', 'issuer': 'OID4VCI Issuer', 'issuer-core': 'OID4VCI Issuer — core (the raw Rust issuer)', 'verifier': 'OID4VP Verifier', 'siros-verifier-core': 'OID4VP Verifier — core (the raw Rust verifier)', 'mini-wallet': 'OID4VCI Wallet — mini (the raw Rust engine)', 'mini-wallet-vp': 'OID4VP Wallet — mini (the raw Rust engine)' };
+
+// Two summary naming shapes exist. The wallet and verifier harnesses end
+// the filename in -summary.json (mini-wallet-vci-<planId>-summary.json,
+// verifier-summary.json); the issuer-core spec predates that convention and
+// writes issuer-core-summary-<variant>.json — every issuer-core release set
+// already cut carries the older name, so both are accepted everywhere the
+// site collects summaries. New issuer-core exports move to
+// <variant>-summary.json (the spec's rename); the startsWith arm keeps the
+// already-released sets publishable and indexed.
+const isSummaryFile = f =>
+  f.endsWith('-summary.json') || f.startsWith('issuer-core-summary-');
 const COND_CATS = [
   { key: 'SUCCESS',  cls: 'cbar-success', color: '#1a7f37', label: 'Success' },
   { key: 'INFO',     cls: 'cbar-info',    color: '#8250df', label: 'Info' },
@@ -136,7 +147,7 @@ let zipFiles = [];
 let summaries = [];
 
 if (!reindexRun) {
-  summaryFiles = fs.readdirSync(resultsDir).filter(f => f.endsWith('-summary.json'));
+  summaryFiles = fs.readdirSync(resultsDir).filter(isSummaryFile);
   zipFiles = fs.readdirSync(resultsDir).filter(f => f.endsWith('.zip'));
 
   if (summaryFiles.length === 0 && zipFiles.length === 0) {
@@ -200,7 +211,7 @@ if (reindexRun) {
     process.exit(1);
   }
   const reindexSummaries = fs.readdirSync(reindexDir)
-    .filter(f => f.endsWith('-summary.json'))
+    .filter(isSummaryFile)
     .map(f => JSON.parse(fs.readFileSync(path.join(reindexDir, f), 'utf-8')));
   if (reindexSummaries.length === 0) {
     console.error(`No summaries found in ${collection}/${reindexRun} - nothing to index`);
@@ -639,7 +650,7 @@ function generateTopIndex(pagesDir, pagesBase) {
     const entryPath = path.join(runsDir, entry);
     if (!fs.statSync(entryPath).isDirectory()) continue;
 
-    const summaryFiles = fs.readdirSync(entryPath).filter(f => f.endsWith('-summary.json'));
+    const summaryFiles = fs.readdirSync(entryPath).filter(isSummaryFile);
     let timestamp = null;
     let totalPassed = 0;
     let totalFailed = 0;
@@ -738,7 +749,7 @@ if (fs.existsSync(runsDir)) {
     .filter(d => fs.statSync(path.join(runsDir, d)).isDirectory())
     .map(d => {
       // Try to read timestamp from summary
-      const sFiles = fs.readdirSync(path.join(runsDir, d)).filter(f => f.endsWith('-summary.json'));
+      const sFiles = fs.readdirSync(path.join(runsDir, d)).filter(isSummaryFile);
       let ts = null;
       for (const sf of sFiles) {
         try {

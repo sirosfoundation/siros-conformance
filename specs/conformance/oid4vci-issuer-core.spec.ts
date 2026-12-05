@@ -22,7 +22,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-import { ConformanceAPI, type LogEntry, type TestState } from '../../helpers/conformance-api';
+import { ConformanceAPI, type LogEntry, type ModuleResult, type TestState } from '../../helpers/conformance-api';
 import { SignJWT, importJWK } from 'jose';
 import * as crypto from 'node:crypto';
 
@@ -266,6 +266,24 @@ async function checkCoreIssuerHealth(): Promise<boolean> {
   }
 }
 
+// The module's conditions are part of the verdict record, not just console
+// output: the release pages on conformance.siros.org render the per-module
+// condition counts from the summary (publish-pages.mjs's conditionBar), and
+// the wallet and verifier specs already persist them — the issuer-core
+// summary carried only the bare verdict, which is why its release entries
+// would publish module rows with empty data columns. Best-effort: a module
+// whose condition fetch fails keeps its verdict without conditions.
+async function moduleConditions(
+  api: ConformanceAPI,
+  moduleId: string
+): Promise<{ counts?: Record<string, number>; failures?: Array<{ src: string; msg: string }> }> {
+  try {
+    return await api.getModuleConditions(moduleId);
+  } catch {
+    return { counts: undefined, failures: undefined };
+  }
+}
+
 // =============================================================================
 // Tests
 // =============================================================================
@@ -380,12 +398,7 @@ test.describe('OID4VCI Issuer Conformance Suite (siros-issuer-core)', () => {
         expect(planId).toBeDefined();
         expect(planModules.length).toBeGreaterThan(0);
 
-        const results: Array<{
-          module: string;
-          status: string;
-          result: string;
-          passed: boolean;
-        }> = [];
+        const results: Array<ModuleResult> = [];
 
         for (const moduleName of planModules) {
           console.log(`\n=== Running issuer module: ${moduleName} ===`);
@@ -415,11 +428,14 @@ test.describe('OID4VCI Issuer Conformance Suite (siros-issuer-core)', () => {
           if (state === 'FINISHED') {
             const info = await api.getModuleInfo(moduleId);
             console.log(`Module ${moduleName} finished: ${info.result}`);
+            const conditions = await moduleConditions(api, moduleId);
             results.push({
               module: moduleName,
               status: info.status,
               result: info.result,
               passed: info.result === 'PASSED',
+              conditions: conditions.counts,
+              failures: conditions.failures,
             });
             continue;
           }
@@ -577,11 +593,14 @@ test.describe('OID4VCI Issuer Conformance Suite (siros-issuer-core)', () => {
             }
           }
 
+          const finalConditions = await moduleConditions(api, moduleId);
           results.push({
             module: moduleName,
             status: finalInfo.status,
             result: finalInfo.result,
             passed: finalInfo.result === 'PASSED',
+            conditions: finalConditions.counts,
+            failures: finalConditions.failures,
           });
         }
 
@@ -618,7 +637,11 @@ test.describe('OID4VCI Issuer Conformance Suite (siros-issuer-core)', () => {
         };
         const summaryPath = path.resolve(
           RESULTS_DIR,
-          `issuer-core-summary-${variantConfig.name.replace(/[^\w.-]+/g, '-')}.json`
+          // The -summary.json suffix is the site's summary convention (the
+          // wallet and verifier exports end with it; publish-pages.mjs keys
+          // on it). The variant stays in the filename — one summary per
+          // variant, all four riding the release and the site.
+          `${variantConfig.name.replace(/[^\w.-]+/g, '-')}-summary.json`
         );
         fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
         fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
