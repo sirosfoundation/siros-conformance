@@ -98,6 +98,18 @@ jobs:
               grep -q 'conformance-report-.*\.zip' "release-sets/${slug}-${tag}.urls" || { echo "- $slug $tag: no conformance ZIPs"; continue; }
               grep -q 'summary.*\.json' "release-sets/${slug}-${tag}.urls" || { echo "- $slug $tag: no summaries"; continue; }
 
+              # And only those are downloaded — never the release's other
+              # attachments. Wallet-core releases carry the engine-adapter
+              # SDK (an xcframework zip that extracts to ~186 MB of static
+              # libraries), plus aar/pom and bindings; downloading and
+              # extracting them per release accumulated 9.9 GB of binaries
+              # in the site's releases/ tree, crossed GitHub Pages' ~10 GB
+              # deployment wall, and every site build errored for a week
+              # while this workflow stayed green. A release's artifacts
+              # are its own; the conformance set is the site's.
+              grep -E 'conformance-report-.*\.zip|summary.*\.json' "release-sets/${slug}-${tag}.urls" > "release-sets/${slug}-${tag}.conf.urls"
+              mv "release-sets/${slug}-${tag}.conf.urls" "release-sets/${slug}-${tag}.urls"
+
               mkdir -p "release-sets/${slug}/${tag}"
               while read -r asset; do
                 curl -sfL -o "release-sets/${slug}/${tag}/$(basename "$asset")" "$asset"
