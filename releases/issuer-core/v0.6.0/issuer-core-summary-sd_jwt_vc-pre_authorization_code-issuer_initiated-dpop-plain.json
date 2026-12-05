@@ -1,0 +1,98 @@
+{
+  "profile": "issuer-core",
+  "plan": "oid4vci-1_0-issuer-test-plan",
+  "planId": "C1I1RV8X8FDJ2",
+  "variant": "sd_jwt_vc / pre_authorization_code / issuer_initiated / dpop / plain",
+  "timestamp": "2026-12-03T22:33:44.886Z",
+  "planDetailUrl": "https://localhost.emobix.co.uk:8443/plan-detail.html?plan=C1I1RV8X8FDJ2",
+  "total": 14,
+  "passed": 13,
+  "skipped": 1,
+  "failed": 0,
+  "modules": [
+    {
+      "module": "oid4vci-1_0-issuer-metadata-test",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-metadata-test-signed",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow-additional-requests",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow-multiple-clients",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-happy-flow-skip-notification",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-batch-issuance",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-invalid-nonce",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-invalid-jwt-proof-signature",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-invalid-key-attestation-signature",
+      "status": "FINISHED",
+      "result": "SKIPPED",
+      "passed": false
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-missing-proof",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-unknown-credential-configuration",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-unknown-credential-identifier",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    },
+    {
+      "module": "oid4vci-1_0-issuer-fail-on-access-token-in-query",
+      "status": "FINISHED",
+      "result": "PASSED",
+      "passed": true
+    }
+  ]
+}
