@@ -1,0 +1,4786 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Test detail</title>
+    <meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8">
+    <style>
+        html{
+            box-sizing: border-box;
+        }
+        body{
+            font-family:sans-serif;
+            line-height:1.5em;
+            padding-left:30px;
+            padding-right:30px;
+            padding-top:2em;
+            min-width:700px;
+        }
+        pre{
+            margin-top:0px;
+            margin-bottom:0px;
+            margin-left:0px;
+            font-family: sans-serif;
+        }
+        #header{
+        }
+        #header th{
+            text-align:left;
+        }
+        #results{
+            overflow-x:auto;
+        }
+        table{
+            width:100%;
+        }
+        .log-item{
+            width:100%;
+            margin-bottom:0;
+            padding-bottom:1em;
+            padding-top:1em;
+            border-top:1px solid #ccc;
+            line-height:1.7em;
+        }
+        .log-item:hover{
+            background-color: #ebf6fa;
+        }
+        .row{
+            padding-top:0.2em;
+            padding-left:0.2em;
+            padding-bottom:0.2em;
+            padding-right:0.2em;
+        }
+         .col-1{
+            width:10%;
+            min-width:100px;
+            vertical-align: top;
+            font-size:0.90em;
+         }
+         .col-2{
+            width:10%;
+            min-width:100px;
+            vertical-align: top;
+            padding-left:20px;
+         }
+         .col-3{
+             vertical-align: top;
+         }
+         .labelCollection{
+
+         }
+         .labelCollection span{
+            border:1px;
+         }
+
+        .wrapLongStrings{
+            white-space:pre-wrap;
+        }
+        .collapse:not(.show) {
+            display:none;
+        }
+        .label{
+            border-bottom-left-radius: 3px;
+            border-bottom-right-radius: 3px;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+            box-sizing: border-box;
+            color: rgb(255, 255, 255);
+            display: inline;
+            font-size: 0.8em;
+            font-weight: 700;
+            line-height: 1.2em;
+            padding-bottom: 3.6px;
+            padding-left: 7.2px;
+            padding-right: 7.2px;
+            padding-top: 2.4px;
+            text-align: center;
+            vertical-align: baseline;
+            white-space: no-wrap;
+        }
+        .label-info{
+            background-color: #5bc0de;
+        }
+        /* text-with-an-underline look for failure summary links, matching the interactive UI */
+        a.failure-link, a.failure-link:visited{
+            color: inherit;
+            text-decoration-line: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+            text-decoration-color: #999;
+        }
+        a.failure-link:hover{
+            color: #0b5ed7;
+        }
+        .testStatus-created {
+            background-color: #fcd9f6;
+            color: black;
+        }
+
+        .testStatus-configured {
+            background-color: #d3fffe;
+            color: black;
+        }
+
+        .testStatus-running {
+            background-color: #6d09e8;
+            color: white;
+        }
+
+        .testStatus-waiting {
+            background-color: #6ac4c2;
+            color: black;
+        }
+
+        .testStatus-interrupted {
+            background-color: #b70018;
+            color: white;
+        }
+
+        .testStatus-finished {
+            background-color: #383647;
+            color: white;
+        }
+
+        .testStatus-unknown {
+            background-color: #dedada;
+            color: #6d6a6a;
+        }
+
+        .testResult-passed {
+            background-color: #40e809;
+            color: black;
+        }
+
+        .testResult-warning {
+            background-color: #d88602;
+            color: white;
+        }
+
+        .testResult-failed {
+            background-color: red;
+            color: white;
+        }
+
+        .testResult-review {
+            background-color: #6ac4c2;
+            color: black;
+        }
+
+        .testResult-skipped {
+            background-color: #d88602;
+            color: white;
+        }
+
+        .testResult-unknown {
+            background-color: #dedada;
+            color: #6d6a6a;
+        }
+        .result-success {
+            background-color: #00cc00;
+        }
+
+        .result-failure {
+            background-color: #cc0000;
+        }
+
+        .result-warning {
+            background-color: #d88602;
+        }
+
+        .result-review {
+            background-color: #00ccff;
+        }
+
+        .result-interrupted {
+            background-color: #ddbb88;
+        }
+
+        .result-finished {
+            background-color: #383647;
+        }
+
+        .result-info {
+            background-color: #e2bfce;
+        }
+
+        .result-skipped {
+            background-color: #d88602;
+        }
+
+        .result-default {
+            background-color: #00cc00;
+        }
+        .rounded-pill{
+            background-color: rgba(0.5, 0.5, 0.5, 0.5);
+            border-top-left-radius: 0.25em;
+            border-top-right-radius: 0.25em;
+            border-bottom-right-radius: 0.25em;
+            border-bottom-left-radius: 0.25em;
+            padding-left:0.4em;
+            padding-right:0.4em;
+            padding-top:0.1em;
+            padding-bottom:0.1em;
+            font-size:0.85em;
+        }
+        .requirement{
+            border:1px solid #ccc;
+            padding-left:0.3em;
+            padding-right:0.3em;
+            padding-top:0.2em;
+            padding-bottom:0.2em;
+            display:inline-block;
+            background-color: rgb(119, 119, 119);
+            color:#fff;
+            font-size:0.7em;
+            font-weight:normal;
+            text-decoration:none;
+        }
+        .log-http{
+        }
+        .more{
+            background-color:#fff;
+        }
+        .more-btn{
+        }
+        a.more-btn{
+            font-size:0.85em;
+            background-image: linear-gradient(rgb(255, 255, 255) 0px, rgb(224, 224, 224) 100%);
+            border:1px solid rgb(204, 204, 204);
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            padding-top:0.3em;
+            padding-bottom:0.3em;
+            color:rgb(51, 51, 51);
+            text-decoration: none;
+        }
+        .more-row{
+            border:1px solid #eee;
+            width:100%;
+        }
+        .more-key{
+            text-align:right;
+            vertical-align: top;
+            background-color: #edf2f4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-all;
+            padding-right:3px;
+        }
+        td.more-key{
+            width:15%;
+        }
+        .more-value{
+            vertical-align: top;
+            background-color: #f1f1f1;
+            padding-left:3px;
+            font-size:0.9em;
+        }
+        .more-text{
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+        .more-jwt{
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+        .more-json{
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+        .log-msg{
+        }
+        .log-src{
+            font-family: monospace;
+        }
+        .prettyprint{
+         }
+         .lang-javascript{
+         }
+         .block-title{
+            font-size:1.15em;
+            color:#fff;
+            padding-left:0.25em;
+            padding-right:0.25em;
+            padding-bottom:0.25em;
+            padding-top:0.25em;
+         }
+        .log-entry-title{
+        }
+        ul.stacktrace{
+            margin-top:3px;
+            margin-left:3px;
+        }
+        .stacktrace li{
+            list-style-type:none;
+            margin-top:2px;
+            margin-bottom:2px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+        .p-1{
+            padding:0.1em 0.1em 0.1em 0.1em;
+        }
+        .test-summary{
+            background-color: rgb(217, 237, 247);
+            border: 1px solid rgb(221, 221, 221);
+            padding-top:0.3em;
+            padding-left:0.3em;
+            padding-right:0.3em;
+            padding-bottom:0.3em;
+        }
+        #fixedtoplink{
+            position:fixed;
+            bottom:30px;
+            right:30px;
+            background-color:#999;
+            color:#fff;
+            opacity: 0.8;
+            padding-top:0.3em;
+            padding-left:0.3em;
+            padding-right:0.3em;
+            padding-bottom:0.3em;
+            font-size:0.85em;
+            text-decoration:none;
+        }
+
+        .review-img{
+            max-height: 50vh;
+            display: block;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+    </style>
+    <script>
+        function moreClicked(itemid){
+            var moreelem = document.getElementById('more_' + itemid);
+            if(moreelem.className.includes('collapse')){
+                moreelem.className='more';
+            }
+            else{
+                moreelem.className='more collapse';
+            }
+        }
+
+        function expandMores() {
+            var mores = document.querySelectorAll('.more');
+            for(var i in mores){
+                var moreelem = mores[i];
+                if(moreelem.className){
+                    moreelem.className='more';
+                }
+            }
+        }
+
+        function collapseMores(){
+            var mores = document.querySelectorAll('.more');
+            for(var i in mores){
+                var moreelem = mores[i];
+                if(moreelem.className){
+                    moreelem.className='more collapse';
+                }
+            }
+        }
+
+    </script>
+<!-- siros:brand:head -->
+<style>
+    .siros-report-nav { background: #fff; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; font-family: 'Helvetica Neue', Arial, system-ui, sans-serif; }
+    .siros-report-nav .sri { max-width: 1400px; margin: 0 auto; padding: 0.6rem 2rem; display: flex; align-items: center; }
+    .siros-report-nav .srb { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #1C4587; font-weight: 600; font-size: 1.1rem; }
+    .siros-report-nav .srb img { height: 40px; width: auto; }
+    .siros-report-nav .srl { margin-left: auto; display: flex; gap: 1.25rem; align-items: center; }
+    .siros-report-nav .srl a { color: #555; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+    .siros-report-nav .srl a:hover { color: #1C4587; }
+    .siros-report-nav .srl svg { width: 20px; height: 20px; fill: #555; transition: fill 0.2s; }
+    .siros-report-nav .srl a:hover svg { fill: #1C4587; }
+    .siros-report-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+    .siros-report-container table { border-collapse: collapse; }
+    .siros-report-container table td, .siros-report-container table th { border: 1px solid #d0d7de; padding: 0.4rem 0.6rem; }
+    .siros-report-container #header th { background: #f6f8fa; }
+    body { padding: 0 !important; margin: 0 !important; }
+    .siros-report-footer { border-top: 1px solid #e0e0e0; margin-top: 3rem; padding: 2.5rem 0; font-size: 0.875rem; color: #555; font-family: 'Helvetica Neue', Arial, system-ui, sans-serif; }
+    .siros-report-footer .sfi { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+    .siros-report-footer .sfa { display: flex; flex-direction: column; gap: 0.25rem; }
+    .siros-report-footer .sfa a { color: #555; text-decoration: none; transition: color 0.2s; }
+    .siros-report-footer .sfa a:hover { color: #1C4587; }
+    .siros-report-footer address { font-style: normal; }
+    .siros-report-footer .sfo { font-weight: 600; color: #1a1a1a; margin: 0; }
+    .siros-report-footer .sfo a { color: inherit; text-decoration: none; }
+    .siros-report-footer .sfo a:hover { color: #1C4587; }
+    .siros-report-footer .sfn { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-top: 0.5rem; }
+    .siros-report-footer .sfn a { color: #555; text-decoration: none; transition: color 0.2s; }
+    .siros-report-footer .sfn a:hover { color: #1C4587; }
+    .siros-report-footer .sfn svg { width: 20px; height: 20px; fill: #555; transition: fill 0.2s; }
+    .siros-report-footer .sfn a:hover svg { fill: #1C4587; }
+    .siros-report-footer .sbi { font-size: 0.75rem; color: #888; margin-top: 1rem; }
+    .siros-report-footer .sbi a { color: inherit; }
+    @media (max-width: 640px) { .siros-report-footer .sfi { flex-direction: column; gap: 1.5rem; } }
+  </style>
+<!-- /siros:brand:head -->
+</head>
+<body>
+<!-- siros:brand:body-start -->
+<nav class="siros-report-nav"><div class="sri"><a href="https://sirosfoundation.github.io/siros-conformance/" class="srb"><img src="https://sirosfoundation.github.io/siros-conformance/siros-logo.png" alt="SIROS Foundation"><span>Conformance</span></a><div class="srl"><a href="https://sirosfoundation.github.io/siros-conformance/releases/issuer-core/v0.5.0/">← Run #issuer-core/v0.5.0</a><a href="https://sirosfoundation.github.io/siros-conformance/">All Runs</a><a href="https://github.com/sirosfoundation/siros-conformance" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 .5C5.73.5.66 5.57.66 11.84c0 5.02 3.25 9.27 7.76 10.77.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.16.69-3.83-1.52-3.83-1.52-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.52-.29-5.18-1.26-5.18-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.16.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.8 1.17 3.04 0 4.35-2.67 5.31-5.21 5.59.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.66.79.55 4.5-1.5 7.75-5.75 7.75-10.77C23.34 5.57 18.27.5 12 .5Z"/></svg></a></div></div></nav>
+<div class="siros-report-container">
+<!-- /siros:brand:body-start -->
+<h1>
+Test Summary
+</h1>
+<div  id="header">
+    <table style="width:auto;">
+        <tr>
+            <th>Test Name</th>
+            <td>oid4vci-1_0-issuer-metadata-test</td>
+        </tr>
+        <tr>
+            <th>Variant</th>
+            <td>sender_constrain=dpop, client_auth_type=private_key_jwt, credential_format=sd_jwt_vc, vci_authorization_code_flow_variant=wallet_initiated, authorization_request_type=simple, openid=plain_oauth, grant_management=disabled, fapi_request_method=unsigned, vci_grant_type=authorization_code, vci_credential_encryption=plain, fapi_profile=vci, fapi_response_mode=plain_response</td>
+        </tr>
+        <tr>
+            <th>Test ID</th>
+            <td>
+                <span>3j65dMtRssgFI35</span>
+                <a target="_blank" href="https://localhost.emobix.co.uk:8443/log-detail.html?public=true&amp;log=3j65dMtRssgFI35">https://localhost.emobix.co.uk:8443/log-detail.html?public=true&amp;log=3j65dMtRssgFI35</a>
+            </td>
+        </tr>
+        <tr>
+            <th>Created</th>
+            <td>2026-12-03T15:29:35.615102429Z</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>OID4VCI issuer conformance test for siros-issuer-core</td>
+        </tr>
+        <tr>
+            <th>Test Version</th>
+            <td>5.3.4</td>
+        </tr>
+        <tr>
+            <th>Test Owner</th>
+            <td>leifj</td>
+        </tr>
+        <tr>
+            <th>Plan ID</th>
+            <td>
+                <span>NfU0nzT8ocKnl</span>
+                <a target="_blank" href="https://localhost.emobix.co.uk:8443/plan-detail.html?public=true&amp;plan=NfU0nzT8ocKnl">https://localhost.emobix.co.uk:8443/plan-detail.html?public=true&amp;plan=NfU0nzT8ocKnl</a>
+            </td>
+        </tr>
+        <tr>
+            <th>Exported From</th>
+            <td>https://localhost.emobix.co.uk:8443</td>
+        </tr>
+        <tr>
+            <th>Exported By</th>
+            <td>leifj</td>
+        </tr>
+        <tr>
+            <th>Suite Version</th>
+            <td>5.3.4</td>
+        </tr>
+        <tr>
+            <th>Exported</th>
+            <td>2026-12-03 15:31:28 (UTC)</td>
+        </tr>
+    </table>
+    <div class="test-summary">This test case validates the metadata exposed by the credential issuer,
+as defined in the OpenID for Verifiable Credential Issuance (OpenID4VCI) specification.
+
+This test will send a credential issuer metadata request with content-type: application/json.
+</div>
+    <hr>
+    <table>
+        <tr>
+            <td align="center">
+                Status:
+                <span class="label testStatus-finished">FINISHED</span>
+
+                Result:
+                <span class="label testResult-passed">PASSED</span>
+            </td>
+        </tr>
+        <tr>
+            <td align="center">
+                <span class="label result-success">SUCCESS <span class="badge rounded-pill">39</span></span>
+
+                <span class="label result-failure">FAILURE <span class="badge rounded-pill">0</span></span>
+
+                <span class="label result-warning">WARNING <span class="badge rounded-pill">0</span></span>
+
+                <span class="label result-review">REVIEW <span class="badge rounded-pill">0</span></span>
+
+                <span class="label result-info">INFO <span class="badge rounded-pill">1</span></span>
+            </td>
+        </tr>
+        
+    </table>
+    <hr>
+</div>
+
+<h1 id="testresultsheader">Test Results</h1>
+<a href="javascript:expandMores()">Expand All</a>
+<a href="javascript:collapseMores()">Collapse All</a>
+<div>All times are UTC</div>
+<div id="results">
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-yTwYCcNHmB6ovSjgCW2BEVgPqWsywXrA">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-yTwYCcNHmB6ovSjgCW2BEVgPqWsywXrA&#39;)">(8) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-info">INFO</span>
+
+                
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">TEST-RUNNER</div>
+                <div class="log-msg">Test instance 3j65dMtRssgFI35 created</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-yTwYCcNHmB6ovSjgCW2BEVgPqWsywXrA">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">baseUrl</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://localhost.emobix.co.uk:8443/test/a/siros-issuer-core-vci-test</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">variant</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;sender_constrain&quot;: &quot;dpop&quot;,
+  &quot;client_auth_type&quot;: &quot;private_key_jwt&quot;,
+  &quot;credential_format&quot;: &quot;sd_jwt_vc&quot;,
+  &quot;vci_authorization_code_flow_variant&quot;: &quot;wallet_initiated&quot;,
+  &quot;authorization_request_type&quot;: &quot;simple&quot;,
+  &quot;openid&quot;: &quot;plain_oauth&quot;,
+  &quot;grant_management&quot;: &quot;disabled&quot;,
+  &quot;fapi_request_method&quot;: &quot;unsigned&quot;,
+  &quot;vci_grant_type&quot;: &quot;authorization_code&quot;,
+  &quot;vci_credential_encryption&quot;: &quot;plain&quot;,
+  &quot;fapi_profile&quot;: &quot;vci&quot;,
+  &quot;fapi_response_mode&quot;: &quot;plain_response&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">alias</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">siros-issuer-core-vci-test</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">description</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">OID4VCI issuer conformance test for siros-issuer-core</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">planId</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">NfU0nzT8ocKnl</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">config</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;alias&quot;: &quot;siros-issuer-core-vci-test&quot;,
+  &quot;description&quot;: &quot;OID4VCI issuer conformance test for siros-issuer-core&quot;,
+  &quot;vci&quot;: {
+    &quot;credential_issuer_url&quot;: &quot;https://issuer.conformance.example.com:9443&quot;,
+    &quot;credential_configuration_id&quot;: &quot;urn:eudi:pid:1&quot;,
+    &quot;static_tx_code&quot;: &quot;123456&quot;,
+    &quot;key_attestation_jwks&quot;: {
+      &quot;keys&quot;: [
+        {
+          &quot;kty&quot;: &quot;EC&quot;,
+          &quot;x&quot;: &quot;0xPb8x9f57Wpeo3efpQMdGSZUZwHGRXPG4qXQV74GMg&quot;,
+          &quot;y&quot;: &quot;xP1dF4ZqW8BVizCS9TAvQdrxIbtBTBw6mpTlbauh-XU&quot;,
+          &quot;crv&quot;: &quot;P-256&quot;,
+          &quot;d&quot;: &quot;7X4xb0FG_qRewOWuJNm_Z9F0lZmvckMdzAzyUBz683c&quot;,
+          &quot;alg&quot;: &quot;ES256&quot;,
+          &quot;use&quot;: &quot;sig&quot;,
+          &quot;kid&quot;: &quot;attestation-issuer-1&quot;,
+          &quot;x5c&quot;: [
+            &quot;MIIB9DCCAZugAwIBAgIULMd7xKc8RebJnIUfWGPoSHZFLDkwCgYIKoZIzj0EAwIwUDErMCkGA1UEAwwia2V5LWF0dGVzdGF0aW9uIGNvbmZvcm1hbmNlIGlzc3VlcjEUMBIGA1UECgwLU0lST1MgVGVzdHMxCzAJBgNVBAYTAlNFMB4XDTI2MTEwNjE5MTIwMFoXDTM2MTEwMzE5MTIwMFowUDErMCkGA1UEAwwia2V5LWF0dGVzdGF0aW9uIGNvbmZvcm1hbmNlIGlzc3VlcjEUMBIGA1UECgwLU0lST1MgVGVzdHMxCzAJBgNVBAYTAlNFMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0xPb8x9f57Wpeo3efpQMdGSZUZwHGRXPG4qXQV74GMjE/V0XhmpbwFWLMJL1MC9B2vEhu0FMHDqalOVtq6H5daNTMFEwHQYDVR0OBBYEFBFFIIwk7qaQU1ruFdice/IIgL0yMB8GA1UdIwQYMBaAFBFFIIwk7qaQU1ruFdice/IIgL0yMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDRwAwRAIgcxPViPHhxtN0NGERWbdB2KNWS66QHm5e3QRu94eUCnkCIE1j53WwjkILyBv+Re7/xDlVsS5saEU4+hsedw3Tl1nA&quot;
+          ],
+          &quot;x5t#S256&quot;: &quot;2Zpmz-y3dLAh0WKOwsB8S0bFuAJa9L1ZmQ5JZM1YFwY&quot;
+        }
+      ]
+    }
+  },
+  &quot;client&quot;: {
+    &quot;client_id&quot;: &quot;e2e-test-client&quot;,
+    &quot;scope&quot;: &quot;pid&quot;,
+    &quot;redirect_uri&quot;: &quot;http://localhost:3000/cb&quot;,
+    &quot;jwks&quot;: {
+      &quot;keys&quot;: [
+        {
+          &quot;kty&quot;: &quot;EC&quot;,
+          &quot;x&quot;: &quot;ktT77AqMntawPyU772lBg8nd7cwENrYyOL_KWbYN8Jc&quot;,
+          &quot;y&quot;: &quot;67lPXEq5gJdimDYD0AacxLfRfIm2-fSNd3HBqyXXvBI&quot;,
+          &quot;crv&quot;: &quot;P-256&quot;,
+          &quot;d&quot;: &quot;KJEKZo2PQq6E40P6HMenViCVBRXoWD2FDyevRsJnlG0&quot;,
+          &quot;kid&quot;: &quot;client-key-1&quot;,
+          &quot;use&quot;: &quot;sig&quot;,
+          &quot;alg&quot;: &quot;ES256&quot;
+        }
+      ]
+    },
+    &quot;private_key&quot;: {
+      &quot;kty&quot;: &quot;EC&quot;,
+      &quot;x&quot;: &quot;ktT77AqMntawPyU772lBg8nd7cwENrYyOL_KWbYN8Jc&quot;,
+      &quot;y&quot;: &quot;67lPXEq5gJdimDYD0AacxLfRfIm2-fSNd3HBqyXXvBI&quot;,
+      &quot;crv&quot;: &quot;P-256&quot;,
+      &quot;d&quot;: &quot;KJEKZo2PQq6E40P6HMenViCVBRXoWD2FDyevRsJnlG0&quot;,
+      &quot;kid&quot;: &quot;client-key-1&quot;,
+      &quot;use&quot;: &quot;sig&quot;,
+      &quot;alg&quot;: &quot;ES256&quot;
+    }
+  },
+  &quot;client2&quot;: {
+    &quot;client_id&quot;: &quot;e2e-test-client-2&quot;,
+    &quot;scope&quot;: &quot;pid&quot;,
+    &quot;redirect_uri&quot;: &quot;http://localhost:3000/cb&quot;,
+    &quot;jwks&quot;: {
+      &quot;keys&quot;: [
+        {
+          &quot;kty&quot;: &quot;EC&quot;,
+          &quot;x&quot;: &quot;_MUU-7kbV7WJXhrXJuDaAhHKqvDBHq-a4NH1ekAqo8I&quot;,
+          &quot;y&quot;: &quot;7JpnjHEJoyGLdjw_HkNBI9KU7CsswTrDTb7RSmLZ5m0&quot;,
+          &quot;crv&quot;: &quot;P-256&quot;,
+          &quot;d&quot;: &quot;SZK0jDoqr-5R3zqMGVq7DY2tLozo7mPxEKmOkN9TNWE&quot;,
+          &quot;kid&quot;: &quot;client-key-2&quot;,
+          &quot;alg&quot;: &quot;ES256&quot;,
+          &quot;use&quot;: &quot;sig&quot;
+        }
+      ]
+    },
+    &quot;private_key&quot;: {
+      &quot;kty&quot;: &quot;EC&quot;,
+      &quot;x&quot;: &quot;_MUU-7kbV7WJXhrXJuDaAhHKqvDBHq-a4NH1ekAqo8I&quot;,
+      &quot;y&quot;: &quot;7JpnjHEJoyGLdjw_HkNBI9KU7CsswTrDTb7RSmLZ5m0&quot;,
+      &quot;crv&quot;: &quot;P-256&quot;,
+      &quot;d&quot;: &quot;SZK0jDoqr-5R3zqMGVq7DY2tLozo7mPxEKmOkN9TNWE&quot;,
+      &quot;kid&quot;: &quot;client-key-2&quot;,
+      &quot;alg&quot;: &quot;ES256&quot;,
+      &quot;use&quot;: &quot;sig&quot;
+    }
+  },
+  &quot;waitTimeoutSeconds&quot;: 120
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">baseMtlsUrl</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://localhost:8444/test-mtls/a/siros-issuer-core-vci-test</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">testName</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">oid4vci-1_0-issuer-metadata-test</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-bBaL6LrgoXp2H4hC0lkIeeNjIcCtxBus">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">oid4vci-1_0-issuer-metadata-test</div>
+                <div class="log-msg">Setup Done</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-bBaL6LrgoXp2H4hC0lkIeeNjIcCtxBus">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-EybvcK1zq2DSkh0tRQxgwMw8UCYoEuA8">
+    <tbody>
+        <tr>
+            <td colspan="3" class="block-title" style="background-color:#ef476f">Fetch Credential Issuer Metadata</td>
+        </tr>
+    </tbody>
+    
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-XrEzavWX89s8sOsaf8km7z86sdogAShT">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-XrEzavWX89s8sOsaf8km7z86sdogAShT&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.2">OID4VCI-1FINAL-12.2.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIGetDynamicCredentialIssuerMetadata</div>
+                <div class="log-msg">Using credential issuer metadata endpoint</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-XrEzavWX89s8sOsaf8km7z86sdogAShT">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">credential_issuer_metadata_endpoint_url</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/.well-known/openid-credential-issuer</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-fsMBDyqC3RXk6QLQfvcCfRcJsHJfXhXn">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-fsMBDyqC3RXk6QLQfvcCfRcJsHJfXhXn&#39;)">(4) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                <span class="log-http">
+                        
+                        
+                        
+                        
+                        
+                        
+                </span>
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIGetDynamicCredentialIssuerMetadata</div>
+                <div class="log-msg">HTTP request</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-fsMBDyqC3RXk6QLQfvcCfRcJsHJfXhXn">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">request_uri</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/.well-known/openid-credential-issuer</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_method</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">GET</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_headers</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;Accept&quot;: &quot;application/json&quot;,
+  &quot;Accept-Language&quot;: &quot;en, en-gb;q\u003d0.9, de;q\u003d0.8, fr;q\u003d0.7, *;q\u003d0.5&quot;,
+  &quot;Content-Length&quot;: &quot;0&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_body</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text"></pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-kYBJZy8AE62I0nMybIvt8jLQFDi95NxG">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-kYBJZy8AE62I0nMybIvt8jLQFDi95NxG&#39;)">(4) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                <span class="log-http">
+                        
+                        <span class="label bg-info">RESPONSE</span>
+                        
+                        
+                        
+                        
+                </span>
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIGetDynamicCredentialIssuerMetadata</div>
+                <div class="log-msg">HTTP response</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-kYBJZy8AE62I0nMybIvt8jLQFDi95NxG">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">response_status_code</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">200 OK</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_status_text</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">OK</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_headers</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;server&quot;: &quot;nginx/1.29.8&quot;,
+  &quot;date&quot;: &quot;Thu, 03 Dec 2026 15:29:35 GMT&quot;,
+  &quot;content-type&quot;: &quot;application/json&quot;,
+  &quot;content-length&quot;: &quot;2099&quot;,
+  &quot;connection&quot;: &quot;keep-alive&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_body</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">{&quot;credential_issuer&quot;:&quot;https://issuer.conformance.example.com:9443&quot;,&quot;credential_endpoint&quot;:&quot;https://issuer.conformance.example.com:9443/credential&quot;,&quot;nonce_endpoint&quot;:&quot;https://issuer.conformance.example.com:9443/nonce&quot;,&quot;notification_endpoint&quot;:&quot;https://issuer.conformance.example.com:9443/notification&quot;,&quot;credential_response_encryption&quot;:{&quot;alg_values_supported&quot;:[&quot;ECDH-ES&quot;],&quot;enc_values_supported&quot;:[&quot;A128GCM&quot;],&quot;encryption_required&quot;:false},&quot;credential_request_encryption&quot;:{&quot;jwks&quot;:{&quot;keys&quot;:[{&quot;kty&quot;:&quot;EC&quot;,&quot;x&quot;:&quot;6NOlfnnWI3r2hZ4H2h47qxC1BdVD9EYSv-YPU2rGoZg&quot;,&quot;y&quot;:&quot;P2v-1rxglIhng5tt6V8Sn9k1EpT4HD6SrRauBqrJKK8&quot;,&quot;crv&quot;:&quot;P-256&quot;,&quot;kid&quot;:&quot;request-encryption-1&quot;,&quot;alg&quot;:&quot;ECDH-ES&quot;,&quot;use&quot;:&quot;enc&quot;}]},&quot;enc_values_supported&quot;:[&quot;A128GCM&quot;],&quot;encryption_required&quot;:false},&quot;credential_configurations_supported&quot;:{&quot;eu.europa.ec.eudi.nym_auth.1&quot;:{&quot;format&quot;:&quot;mso_mdoc&quot;,&quot;doctype&quot;:&quot;eu.europa.ec.eudi.nym_auth.1&quot;,&quot;cryptographic_binding_methods_supported&quot;:[&quot;cose_key&quot;],&quot;display&quot;:[{&quot;name&quot;:&quot;nym_auth (mdoc)&quot;}],&quot;proof_types_supported&quot;:{&quot;attestation&quot;:{&quot;proof_signing_alg_values_supported&quot;:[&quot;ES256&quot;]},&quot;jwt&quot;:{&quot;proof_signing_alg_values_supported&quot;:[&quot;ES256&quot;]}},&quot;credential_signing_alg_values_supported&quot;:[-7]},&quot;eu.europa.ec.eudi.pid.1&quot;:{&quot;format&quot;:&quot;mso_mdoc&quot;,&quot;doctype&quot;:&quot;eu.europa.ec.eudi.pid.1&quot;,&quot;cryptographic_binding_methods_supported&quot;:[&quot;cose_key&quot;],&quot;display&quot;:[{&quot;name&quot;:&quot;PID (mdoc)&quot;}],&quot;proof_types_supported&quot;:{&quot;attestation&quot;:{&quot;proof_signing_alg_values_supported&quot;:[&quot;ES256&quot;]},&quot;jwt&quot;:{&quot;proof_signing_alg_values_supported&quot;:[&quot;ES256&quot;]}},&quot;credential_signing_alg_values_supported&quot;:[-7]},&quot;urn:eudi:pid:1&quot;:{&quot;format&quot;:&quot;dc+sd-jwt&quot;,&quot;vct&quot;:&quot;urn:eudi:pid:1&quot;,&quot;claims&quot;:[{&quot;path&quot;:[&quot;given_name&quot;],&quot;mandatory&quot;:true,&quot;display&quot;:[{&quot;name&quot;:&quot;Given name&quot;}]},{&quot;path&quot;:[&quot;family_name&quot;],&quot;mandatory&quot;:true,&quot;display&quot;:[{&quot;name&quot;:&quot;Family name&quot;}]},{&quot;path&quot;:[&quot;birth_date&quot;],&quot;mandatory&quot;:false,&quot;display&quot;:[{&quot;name&quot;:&quot;birth_date&quot;}]}],&quot;cryptographic_binding_methods_supported&quot;:[&quot;jwk&quot;],&quot;display&quot;:[{&quot;name&quot;:&quot;Person Identification Data (PID)&quot;}],&quot;proof_types_supported&quot;:{&quot;jwt&quot;:{&quot;proof_signing_alg_values_supported&quot;:[&quot;ES256&quot;]}},&quot;credential_signing_alg_values_supported&quot;:[&quot;ES256&quot;]}},&quot;batch_credential_issuance&quot;:{&quot;batch_size&quot;:4}}</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-ny1wjT87cVDfZjzteqpTcPpA4X5Ymz79">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-ny1wjT87cVDfZjzteqpTcPpA4X5Ymz79&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.2">OID4VCI-1FINAL-12.2.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIGetDynamicCredentialIssuerMetadata</div>
+                <div class="log-msg">Credential issuer metadata response indicates unsigned metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-ny1wjT87cVDfZjzteqpTcPpA4X5Ymz79">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">contentType</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">application/json</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-Hb6wEhSrkSsRataO0fKO86bD968P83w8">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-Hb6wEhSrkSsRataO0fKO86bD968P83w8&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.2">OID4VCI-1FINAL-12.2.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIGetDynamicCredentialIssuerMetadata</div>
+                <div class="log-msg">Fetched credential issuer metadata from https://issuer.conformance.example.com:9443/.well-known/openid-credential-issuer</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-Hb6wEhSrkSsRataO0fKO86bD968P83w8">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">contentType</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">application/json</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">status</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">200</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-6RCMEZxLy6pLW6zS1zk7xYu4SO2O1vhM">
+    <tbody>
+        <tr>
+            <td colspan="3" class="block-title" style="background-color:#3a0ca3">Process Credential Issuer Metadata Response</td>
+        </tr>
+    </tbody>
+    
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-dfew8UDnemb5L7CPsoS1YQeNpFXXT00O">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.2">RFC8414-3.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">EnsureContentTypeJson</div>
+                <div class="log-msg">endpoint_response Content-Type: header is application/json</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-dfew8UDnemb5L7CPsoS1YQeNpFXXT00O">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-4T4huGt5TfLUkpWVInNbJjT9u3fDH9Lf">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-4T4huGt5TfLUkpWVInNbJjT9u3fDH9Lf&#39;)">(8) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.2">OID4VCI-1FINAL-12.2.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIParseCredentialIssuerMetadata</div>
+                <div class="log-msg">Successfully parsed credential issuer metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-4T4huGt5TfLUkpWVInNbJjT9u3fDH9Lf">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">credential_issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">credential_endpoint</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/credential</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">nonce_endpoint</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/nonce</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">notification_endpoint</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/notification</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">credential_response_encryption</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;alg_values_supported&quot;: [
+    &quot;ECDH-ES&quot;
+  ],
+  &quot;enc_values_supported&quot;: [
+    &quot;A128GCM&quot;
+  ],
+  &quot;encryption_required&quot;: false
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">credential_request_encryption</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;jwks&quot;: {
+    &quot;keys&quot;: [
+      {
+        &quot;kty&quot;: &quot;EC&quot;,
+        &quot;x&quot;: &quot;6NOlfnnWI3r2hZ4H2h47qxC1BdVD9EYSv-YPU2rGoZg&quot;,
+        &quot;y&quot;: &quot;P2v-1rxglIhng5tt6V8Sn9k1EpT4HD6SrRauBqrJKK8&quot;,
+        &quot;crv&quot;: &quot;P-256&quot;,
+        &quot;kid&quot;: &quot;request-encryption-1&quot;,
+        &quot;alg&quot;: &quot;ECDH-ES&quot;,
+        &quot;use&quot;: &quot;enc&quot;
+      }
+    ]
+  },
+  &quot;enc_values_supported&quot;: [
+    &quot;A128GCM&quot;
+  ],
+  &quot;encryption_required&quot;: false
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">credential_configurations_supported</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;eu.europa.ec.eudi.nym_auth.1&quot;: {
+    &quot;format&quot;: &quot;mso_mdoc&quot;,
+    &quot;doctype&quot;: &quot;eu.europa.ec.eudi.nym_auth.1&quot;,
+    &quot;cryptographic_binding_methods_supported&quot;: [
+      &quot;cose_key&quot;
+    ],
+    &quot;display&quot;: [
+      {
+        &quot;name&quot;: &quot;nym_auth (mdoc)&quot;
+      }
+    ],
+    &quot;proof_types_supported&quot;: {
+      &quot;attestation&quot;: {
+        &quot;proof_signing_alg_values_supported&quot;: [
+          &quot;ES256&quot;
+        ]
+      },
+      &quot;jwt&quot;: {
+        &quot;proof_signing_alg_values_supported&quot;: [
+          &quot;ES256&quot;
+        ]
+      }
+    },
+    &quot;credential_signing_alg_values_supported&quot;: [
+      -7
+    ]
+  },
+  &quot;eu.europa.ec.eudi.pid.1&quot;: {
+    &quot;format&quot;: &quot;mso_mdoc&quot;,
+    &quot;doctype&quot;: &quot;eu.europa.ec.eudi.pid.1&quot;,
+    &quot;cryptographic_binding_methods_supported&quot;: [
+      &quot;cose_key&quot;
+    ],
+    &quot;display&quot;: [
+      {
+        &quot;name&quot;: &quot;PID (mdoc)&quot;
+      }
+    ],
+    &quot;proof_types_supported&quot;: {
+      &quot;attestation&quot;: {
+        &quot;proof_signing_alg_values_supported&quot;: [
+          &quot;ES256&quot;
+        ]
+      },
+      &quot;jwt&quot;: {
+        &quot;proof_signing_alg_values_supported&quot;: [
+          &quot;ES256&quot;
+        ]
+      }
+    },
+    &quot;credential_signing_alg_values_supported&quot;: [
+      -7
+    ]
+  },
+  &quot;urn:eudi:pid:1&quot;: {
+    &quot;format&quot;: &quot;dc+sd-jwt&quot;,
+    &quot;vct&quot;: &quot;urn:eudi:pid:1&quot;,
+    &quot;claims&quot;: [
+      {
+        &quot;path&quot;: [
+          &quot;given_name&quot;
+        ],
+        &quot;mandatory&quot;: true,
+        &quot;display&quot;: [
+          {
+            &quot;name&quot;: &quot;Given name&quot;
+          }
+        ]
+      },
+      {
+        &quot;path&quot;: [
+          &quot;family_name&quot;
+        ],
+        &quot;mandatory&quot;: true,
+        &quot;display&quot;: [
+          {
+            &quot;name&quot;: &quot;Family name&quot;
+          }
+        ]
+      },
+      {
+        &quot;path&quot;: [
+          &quot;birth_date&quot;
+        ],
+        &quot;mandatory&quot;: false,
+        &quot;display&quot;: [
+          {
+            &quot;name&quot;: &quot;birth_date&quot;
+          }
+        ]
+      }
+    ],
+    &quot;cryptographic_binding_methods_supported&quot;: [
+      &quot;jwk&quot;
+    ],
+    &quot;display&quot;: [
+      {
+        &quot;name&quot;: &quot;Person Identification Data (PID)&quot;
+      }
+    ],
+    &quot;proof_types_supported&quot;: {
+      &quot;jwt&quot;: {
+        &quot;proof_signing_alg_values_supported&quot;: [
+          &quot;ES256&quot;
+        ]
+      }
+    },
+    &quot;credential_signing_alg_values_supported&quot;: [
+      &quot;ES256&quot;
+    ]
+  }
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">batch_credential_issuance</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;batch_size&quot;: 4
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-DwcOsW8t24Rdi8D9rBxMGsxNHR8vzczz">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-DwcOsW8t24Rdi8D9rBxMGsxNHR8vzczz&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIExtractTlsInfoFromCredentialIssuer</div>
+                <div class="log-msg">Extracted TLS configuration from credential issuer URL</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-DwcOsW8t24Rdi8D9rBxMGsxNHR8vzczz">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">tls</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;testHost&quot;: &quot;issuer.conformance.example.com&quot;,
+  &quot;testPort&quot;: 9443
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-CxS92PchcLcjXeQt5GbtLHVJMs0iUoQV">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-CxS92PchcLcjXeQt5GbtLHVJMs0iUoQV&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCICheckRequiredMetadataFields</div>
+                <div class="log-msg">Found all root level required fields </div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-CxS92PchcLcjXeQt5GbtLHVJMs0iUoQV">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">required_fields</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">[
+  &quot;credential_configurations_supported&quot;,
+  &quot;credential_endpoint&quot;,
+  &quot;credential_issuer&quot;
+]</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-4DbP0LEUG4FtyXDlKgCYvboxhxLzApQ3">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIEnsureHttpsUrlsMetadata</div>
+                <div class="log-msg">All detected endpoints use HTTPS</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-4DbP0LEUG4FtyXDlKgCYvboxhxLzApQ3">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-6pFGDgd1NWaxOgzHN7YBYxK9aomF7pdD">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateAuthorizationServersAreHttps</div>
+                <div class="log-msg">credential_issuer_metadata has no authorization_servers entry (OPTIONAL); nothing to validate</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-6pFGDgd1NWaxOgzHN7YBYxK9aomF7pdD">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-I2eXeDdb7c3dyoqbBQyxEsCEJ9a2ePAJ">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-I2eXeDdb7c3dyoqbBQyxEsCEJ9a2ePAJ&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.1">OID4VCI-1FINAL-12.2.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateCredentialIssuerUri</div>
+                <div class="log-msg">credential_issuer URI is valid and matches the configured Credential Issuer Identifier</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-I2eXeDdb7c3dyoqbBQyxEsCEJ9a2ePAJ">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">credential_issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-zi8tk8WDTZ3lmjPtzuOUvcXVZsZpAiZy">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-zi8tk8WDTZ3lmjPtzuOUvcXVZsZpAiZy&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCICredentialIssuerMetadataValidation</div>
+                <div class="log-msg">OID4VCI Credential Issuer metadata input is valid</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-zi8tk8WDTZ3lmjPtzuOUvcXVZsZpAiZy">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">input</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;credential_issuer&quot;: &quot;https://issuer.conformance.example.com:9443&quot;,
+  &quot;credential_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/credential&quot;,
+  &quot;nonce_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/nonce&quot;,
+  &quot;notification_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/notification&quot;,
+  &quot;credential_response_encryption&quot;: {
+    &quot;alg_values_supported&quot;: [
+      &quot;ECDH-ES&quot;
+    ],
+    &quot;enc_values_supported&quot;: [
+      &quot;A128GCM&quot;
+    ],
+    &quot;encryption_required&quot;: false
+  },
+  &quot;credential_request_encryption&quot;: {
+    &quot;jwks&quot;: {
+      &quot;keys&quot;: [
+        {
+          &quot;kty&quot;: &quot;EC&quot;,
+          &quot;x&quot;: &quot;6NOlfnnWI3r2hZ4H2h47qxC1BdVD9EYSv-YPU2rGoZg&quot;,
+          &quot;y&quot;: &quot;P2v-1rxglIhng5tt6V8Sn9k1EpT4HD6SrRauBqrJKK8&quot;,
+          &quot;crv&quot;: &quot;P-256&quot;,
+          &quot;kid&quot;: &quot;request-encryption-1&quot;,
+          &quot;alg&quot;: &quot;ECDH-ES&quot;,
+          &quot;use&quot;: &quot;enc&quot;
+        }
+      ]
+    },
+    &quot;enc_values_supported&quot;: [
+      &quot;A128GCM&quot;
+    ],
+    &quot;encryption_required&quot;: false
+  },
+  &quot;credential_configurations_supported&quot;: {
+    &quot;eu.europa.ec.eudi.nym_auth.1&quot;: {
+      &quot;format&quot;: &quot;mso_mdoc&quot;,
+      &quot;doctype&quot;: &quot;eu.europa.ec.eudi.nym_auth.1&quot;,
+      &quot;cryptographic_binding_methods_supported&quot;: [
+        &quot;cose_key&quot;
+      ],
+      &quot;display&quot;: [
+        {
+          &quot;name&quot;: &quot;nym_auth (mdoc)&quot;
+        }
+      ],
+      &quot;proof_types_supported&quot;: {
+        &quot;attestation&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        },
+        &quot;jwt&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        }
+      },
+      &quot;credential_signing_alg_values_supported&quot;: [
+        -7
+      ]
+    },
+    &quot;eu.europa.ec.eudi.pid.1&quot;: {
+      &quot;format&quot;: &quot;mso_mdoc&quot;,
+      &quot;doctype&quot;: &quot;eu.europa.ec.eudi.pid.1&quot;,
+      &quot;cryptographic_binding_methods_supported&quot;: [
+        &quot;cose_key&quot;
+      ],
+      &quot;display&quot;: [
+        {
+          &quot;name&quot;: &quot;PID (mdoc)&quot;
+        }
+      ],
+      &quot;proof_types_supported&quot;: {
+        &quot;attestation&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        },
+        &quot;jwt&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        }
+      },
+      &quot;credential_signing_alg_values_supported&quot;: [
+        -7
+      ]
+    },
+    &quot;urn:eudi:pid:1&quot;: {
+      &quot;format&quot;: &quot;dc+sd-jwt&quot;,
+      &quot;vct&quot;: &quot;urn:eudi:pid:1&quot;,
+      &quot;claims&quot;: [
+        {
+          &quot;path&quot;: [
+            &quot;given_name&quot;
+          ],
+          &quot;mandatory&quot;: true,
+          &quot;display&quot;: [
+            {
+              &quot;name&quot;: &quot;Given name&quot;
+            }
+          ]
+        },
+        {
+          &quot;path&quot;: [
+            &quot;family_name&quot;
+          ],
+          &quot;mandatory&quot;: true,
+          &quot;display&quot;: [
+            {
+              &quot;name&quot;: &quot;Family name&quot;
+            }
+          ]
+        },
+        {
+          &quot;path&quot;: [
+            &quot;birth_date&quot;
+          ],
+          &quot;mandatory&quot;: false,
+          &quot;display&quot;: [
+            {
+              &quot;name&quot;: &quot;birth_date&quot;
+            }
+          ]
+        }
+      ],
+      &quot;cryptographic_binding_methods_supported&quot;: [
+        &quot;jwk&quot;
+      ],
+      &quot;display&quot;: [
+        {
+          &quot;name&quot;: &quot;Person Identification Data (PID)&quot;
+        }
+      ],
+      &quot;proof_types_supported&quot;: {
+        &quot;jwt&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        }
+      },
+      &quot;credential_signing_alg_values_supported&quot;: [
+        &quot;ES256&quot;
+      ]
+    }
+  },
+  &quot;batch_credential_issuance&quot;: {
+    &quot;batch_size&quot;: 4
+  }
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">schema_link</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">/json-schemas/oid4vci/credential_issuer_metadata-1_0.json</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-nedZQPkyM843uV1tJBCewWsQjIxINvOK">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-nedZQPkyM843uV1tJBCewWsQjIxINvOK&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckForUnexpectedParametersInCredentialIssuerMetadata</div>
+                <div class="log-msg">No unknown properties were found in the OID4VCI Credential Issuer metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-nedZQPkyM843uV1tJBCewWsQjIxINvOK">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">input</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;credential_issuer&quot;: &quot;https://issuer.conformance.example.com:9443&quot;,
+  &quot;credential_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/credential&quot;,
+  &quot;nonce_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/nonce&quot;,
+  &quot;notification_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/notification&quot;,
+  &quot;credential_response_encryption&quot;: {
+    &quot;alg_values_supported&quot;: [
+      &quot;ECDH-ES&quot;
+    ],
+    &quot;enc_values_supported&quot;: [
+      &quot;A128GCM&quot;
+    ],
+    &quot;encryption_required&quot;: false
+  },
+  &quot;credential_request_encryption&quot;: {
+    &quot;jwks&quot;: {
+      &quot;keys&quot;: [
+        {
+          &quot;kty&quot;: &quot;EC&quot;,
+          &quot;x&quot;: &quot;6NOlfnnWI3r2hZ4H2h47qxC1BdVD9EYSv-YPU2rGoZg&quot;,
+          &quot;y&quot;: &quot;P2v-1rxglIhng5tt6V8Sn9k1EpT4HD6SrRauBqrJKK8&quot;,
+          &quot;crv&quot;: &quot;P-256&quot;,
+          &quot;kid&quot;: &quot;request-encryption-1&quot;,
+          &quot;alg&quot;: &quot;ECDH-ES&quot;,
+          &quot;use&quot;: &quot;enc&quot;
+        }
+      ]
+    },
+    &quot;enc_values_supported&quot;: [
+      &quot;A128GCM&quot;
+    ],
+    &quot;encryption_required&quot;: false
+  },
+  &quot;credential_configurations_supported&quot;: {
+    &quot;eu.europa.ec.eudi.nym_auth.1&quot;: {
+      &quot;format&quot;: &quot;mso_mdoc&quot;,
+      &quot;doctype&quot;: &quot;eu.europa.ec.eudi.nym_auth.1&quot;,
+      &quot;cryptographic_binding_methods_supported&quot;: [
+        &quot;cose_key&quot;
+      ],
+      &quot;display&quot;: [
+        {
+          &quot;name&quot;: &quot;nym_auth (mdoc)&quot;
+        }
+      ],
+      &quot;proof_types_supported&quot;: {
+        &quot;attestation&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        },
+        &quot;jwt&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        }
+      },
+      &quot;credential_signing_alg_values_supported&quot;: [
+        -7
+      ]
+    },
+    &quot;eu.europa.ec.eudi.pid.1&quot;: {
+      &quot;format&quot;: &quot;mso_mdoc&quot;,
+      &quot;doctype&quot;: &quot;eu.europa.ec.eudi.pid.1&quot;,
+      &quot;cryptographic_binding_methods_supported&quot;: [
+        &quot;cose_key&quot;
+      ],
+      &quot;display&quot;: [
+        {
+          &quot;name&quot;: &quot;PID (mdoc)&quot;
+        }
+      ],
+      &quot;proof_types_supported&quot;: {
+        &quot;attestation&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        },
+        &quot;jwt&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        }
+      },
+      &quot;credential_signing_alg_values_supported&quot;: [
+        -7
+      ]
+    },
+    &quot;urn:eudi:pid:1&quot;: {
+      &quot;format&quot;: &quot;dc+sd-jwt&quot;,
+      &quot;vct&quot;: &quot;urn:eudi:pid:1&quot;,
+      &quot;claims&quot;: [
+        {
+          &quot;path&quot;: [
+            &quot;given_name&quot;
+          ],
+          &quot;mandatory&quot;: true,
+          &quot;display&quot;: [
+            {
+              &quot;name&quot;: &quot;Given name&quot;
+            }
+          ]
+        },
+        {
+          &quot;path&quot;: [
+            &quot;family_name&quot;
+          ],
+          &quot;mandatory&quot;: true,
+          &quot;display&quot;: [
+            {
+              &quot;name&quot;: &quot;Family name&quot;
+            }
+          ]
+        },
+        {
+          &quot;path&quot;: [
+            &quot;birth_date&quot;
+          ],
+          &quot;mandatory&quot;: false,
+          &quot;display&quot;: [
+            {
+              &quot;name&quot;: &quot;birth_date&quot;
+            }
+          ]
+        }
+      ],
+      &quot;cryptographic_binding_methods_supported&quot;: [
+        &quot;jwk&quot;
+      ],
+      &quot;display&quot;: [
+        {
+          &quot;name&quot;: &quot;Person Identification Data (PID)&quot;
+        }
+      ],
+      &quot;proof_types_supported&quot;: {
+        &quot;jwt&quot;: {
+          &quot;proof_signing_alg_values_supported&quot;: [
+            &quot;ES256&quot;
+          ]
+        }
+      },
+      &quot;credential_signing_alg_values_supported&quot;: [
+        &quot;ES256&quot;
+      ]
+    }
+  },
+  &quot;batch_credential_issuance&quot;: {
+    &quot;batch_size&quot;: 4
+  }
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">schema_link</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">/json-schemas/oid4vci/credential_issuer_metadata-1_0.json</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-00MX1ftFX6aiIxG9oglJh1ywZCqttn1F">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateCredentialSigningAlgValuesSupported</div>
+                <div class="log-msg">All credential_signing_alg_values_supported entries name recognized asymmetric algorithms</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-00MX1ftFX6aiIxG9oglJh1ywZCqttn1F">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-g3MMdlxpfTzynPa0zFhgUx763sfRyf7L">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateProofSigningAlgValuesSupported</div>
+                <div class="log-msg">All proof_signing_alg_values_supported entries (for jwt / attestation proof types) name recognized asymmetric JWS algorithms</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-g3MMdlxpfTzynPa0zFhgUx763sfRyf7L">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-4mD6MWQspxAL2x05DI53JRJoj4bx66Vj">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateProofTypesCoPresence</div>
+                <div class="log-msg">cryptographic_binding_methods_supported and proof_types_supported are consistently paired across all credential configurations</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-4mD6MWQspxAL2x05DI53JRJoj4bx66Vj">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-7Sflmn6gkRG4qVpMBGA1W3Aucldn5M32">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateDisplayLocales</div>
+                <div class="log-msg">All display locales are well-formed BCP47 tags with registered subtags and are unique within each display array</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-7Sflmn6gkRG4qVpMBGA1W3Aucldn5M32">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-wtRoXorIrmBurYxSJz6HKp8dFfRmoFRQ">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIWarnOnNonCanonicalDisplayLocales</div>
+                <div class="log-msg">All display locale tags use canonical BCP47 casing</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-wtRoXorIrmBurYxSJz6HKp8dFfRmoFRQ">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-CaD2IhSmkiJpWUob3Mt61ofRIMfzcOxv">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc6749#section-3.3">RFC6749-3.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateCredentialConfigurationScopeSyntax</div>
+                <div class="log-msg">All credential_configurations_supported scopes are valid RFC 6749 scope-tokens</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-CaD2IhSmkiJpWUob3Mt61ofRIMfzcOxv">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-RSQFx9VEGfcvXYBEiMEmbo08mj6kPgrQ">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-RSQFx9VEGfcvXYBEiMEmbo08mj6kPgrQ&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCICheckCredentialResponseEncryptionSupported</div>
+                <div class="log-msg">Checked credential_response_encryption metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-RSQFx9VEGfcvXYBEiMEmbo08mj6kPgrQ">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">credential_response_encryption</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;alg_values_supported&quot;: [
+    &quot;ECDH-ES&quot;
+  ],
+  &quot;enc_values_supported&quot;: [
+    &quot;A128GCM&quot;
+  ],
+  &quot;encryption_required&quot;: false
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-8aejQLMTEzhSPa8Jj2x22TuI8Tqf1HSe">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-8aejQLMTEzhSPa8Jj2x22TuI8Tqf1HSe&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCICheckCredentialRequestEncryptionSupported</div>
+                <div class="log-msg">Checked credential_request_encryption metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-8aejQLMTEzhSPa8Jj2x22TuI8Tqf1HSe">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">credential_request_encryption</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;jwks&quot;: {
+    &quot;keys&quot;: [
+      {
+        &quot;kty&quot;: &quot;EC&quot;,
+        &quot;x&quot;: &quot;6NOlfnnWI3r2hZ4H2h47qxC1BdVD9EYSv-YPU2rGoZg&quot;,
+        &quot;y&quot;: &quot;P2v-1rxglIhng5tt6V8Sn9k1EpT4HD6SrRauBqrJKK8&quot;,
+        &quot;crv&quot;: &quot;P-256&quot;,
+        &quot;kid&quot;: &quot;request-encryption-1&quot;,
+        &quot;alg&quot;: &quot;ECDH-ES&quot;,
+        &quot;use&quot;: &quot;enc&quot;
+      }
+    ]
+  },
+  &quot;enc_values_supported&quot;: [
+    &quot;A128GCM&quot;
+  ],
+  &quot;encryption_required&quot;: false
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-oJScquIojC1rrKhDZKDlXI5DFbecifzj">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateEncryptionAlgorithms</div>
+                <div class="log-msg">All credential_request_encryption / credential_response_encryption alg and enc values name recognized algorithms</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-oJScquIojC1rrKhDZKDlXI5DFbecifzj">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-D2jJ9uYRjRACH9TiArxXAafEAiymBGn9">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateEncryptionZipValues</div>
+                <div class="log-msg">All credential_request_encryption / credential_response_encryption zip_values_supported entries are registered</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-D2jJ9uYRjRACH9TiArxXAafEAiymBGn9">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-QS678GdcLnGUFes1UnMruqymXwRZcJdd">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-8.2">OID4VCI-1FINAL-8.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIEnsureCredentialRequestEncryptionWhenResponseEncryptionRequired</div>
+                <div class="log-msg">credential_response_encryption.encryption_required is false or absent</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-QS678GdcLnGUFes1UnMruqymXwRZcJdd">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-BvAc2pIUcyuTpEBWj32tVmqCWYQtQp0k">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-8.2">OID4VCI-1FINAL-8.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIEnsureCredentialRequestEncryptionWhenResponseEncryptionOptional</div>
+                <div class="log-msg">credential_response_encryption is declared (with encryption_required=false) and credential_request_encryption is present</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-BvAc2pIUcyuTpEBWj32tVmqCWYQtQp0k">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-0n83OwZ4JmKgV6ot4o8RYRR4BS6jelk6">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#appendix-A.3.1">OID4VCI-1FINALA-A.3.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCICheckForOldSdJwtFormatInCredentialConfigurations</div>
+                <div class="log-msg">No credential configurations use the old &#39;vc+sd-jwt&#39; format</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-0n83OwZ4JmKgV6ot4o8RYRR4BS6jelk6">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-0gA13nPC30d25PWkuZTdDta1FiZo0k5Y">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#appendix-A.2">OID4VCI-1FINALA-A.2</a><a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#appendix-A.3.1">OID4VCI-1FINALA-A.3.1</a><a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#appendix-A.1">OID4VCI-1FINALA-A.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIValidateFormatOfCredentialConfigurationsInMetadata</div>
+                <div class="log-msg">Found only credential configurations with supported formats</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-0gA13nPC30d25PWkuZTdDta1FiZo0k5Y">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-Lg0UdeuSlOiXSv1lYG9MzRkpZ9noDuO6">
+    <tbody>
+        <tr>
+            <td colspan="3" class="block-title" style="background-color:#8900f2">Fetch OAuth Authorization Server Metadata</td>
+        </tr>
+    </tbody>
+    
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-VPWEgPCIJCAQeaVmhKmLLQjPECoenM4Q">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-VPWEgPCIJCAQeaVmhKmLLQjPECoenM4Q&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a><a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.1">RFC8414-3.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIFetchOAuthorizationServerMetadata</div>
+                <div class="log-msg">Derived authorization server metadata endpoint URL from credential issuer.</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-VPWEgPCIJCAQeaVmhKmLLQjPECoenM4Q">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_server_metadata_url</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/.well-known/oauth-authorization-server</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">credential_issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-5Cqjdy6VMin4uNETw5Or5jvLJvnCInAg">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-5Cqjdy6VMin4uNETw5Or5jvLJvnCInAg&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a><a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.1">RFC8414-3.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIFetchOAuthorizationServerMetadata</div>
+                <div class="log-msg">Fetching metadata from authorization server: 0</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-5Cqjdy6VMin4uNETw5Or5jvLJvnCInAg">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_server_metadata_url</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/.well-known/oauth-authorization-server</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_server_issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-gsK9BNmFxFZ5rlvw8Sy6yHr9dCGPsXYg">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-gsK9BNmFxFZ5rlvw8Sy6yHr9dCGPsXYg&#39;)">(4) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                <span class="log-http">
+                        
+                        
+                        
+                        
+                        
+                        
+                </span>
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIFetchOAuthorizationServerMetadata</div>
+                <div class="log-msg">HTTP request</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-gsK9BNmFxFZ5rlvw8Sy6yHr9dCGPsXYg">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">request_uri</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/.well-known/oauth-authorization-server</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_method</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">GET</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_headers</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;Accept&quot;: &quot;text/plain, application/json, application/yaml, application/*+json, */*&quot;,
+  &quot;Content-Length&quot;: &quot;0&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_body</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text"></pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-AsJuhfODAf9X7jRKlQJbkKdPaLeTfFCY">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-AsJuhfODAf9X7jRKlQJbkKdPaLeTfFCY&#39;)">(4) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                <span class="log-http">
+                        
+                        <span class="label bg-info">RESPONSE</span>
+                        
+                        
+                        
+                        
+                </span>
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIFetchOAuthorizationServerMetadata</div>
+                <div class="log-msg">HTTP response</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-AsJuhfODAf9X7jRKlQJbkKdPaLeTfFCY">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">response_status_code</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">200 OK</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_status_text</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">OK</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_headers</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;server&quot;: &quot;nginx/1.29.8&quot;,
+  &quot;date&quot;: &quot;Thu, 03 Dec 2026 15:29:35 GMT&quot;,
+  &quot;content-type&quot;: &quot;application/json&quot;,
+  &quot;content-length&quot;: &quot;711&quot;,
+  &quot;connection&quot;: &quot;keep-alive&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_body</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">{&quot;issuer&quot;:&quot;https://issuer.conformance.example.com:9443&quot;,&quot;authorization_endpoint&quot;:&quot;https://issuer.conformance.example.com:9443/authorize&quot;,&quot;token_endpoint&quot;:&quot;https://issuer.conformance.example.com:9443/token&quot;,&quot;pushed_authorization_request_endpoint&quot;:&quot;https://issuer.conformance.example.com:9443/op/par&quot;,&quot;jwks_uri&quot;:&quot;https://issuer.conformance.example.com:9443/jwks&quot;,&quot;grant_types_supported&quot;:[&quot;authorization_code&quot;,&quot;urn:ietf:params:oauth:grant-type:pre-authorized_code&quot;],&quot;response_types_supported&quot;:[&quot;code&quot;],&quot;code_challenge_methods_supported&quot;:[&quot;S256&quot;],&quot;token_endpoint_auth_methods_supported&quot;:[&quot;private_key_jwt&quot;],&quot;dpop_signing_alg_values_supported&quot;:[&quot;ES256&quot;],&quot;authorization_details_types_supported&quot;:[&quot;openid_credential&quot;]}</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-jJtMlOX2NaIwEqPwFeOqcDkCCi2nhlie">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-jJtMlOX2NaIwEqPwFeOqcDkCCi2nhlie&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a><a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.1">RFC8414-3.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIFetchOAuthorizationServerMetadata</div>
+                <div class="log-msg">Fetched metadata from authorization server: 0</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-jJtMlOX2NaIwEqPwFeOqcDkCCi2nhlie">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_server_metadata_url</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/.well-known/oauth-authorization-server</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_server_issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-wUwWRo0H3tJ9j7AeuvYbnE5Pt4fYydi9">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-wUwWRo0H3tJ9j7AeuvYbnE5Pt4fYydi9&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a><a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.1">RFC8414-3.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIFetchOAuthorizationServerMetadata</div>
+                <div class="log-msg">Fetched authorization server metadata (derived from credential issuer)</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-wUwWRo0H3tJ9j7AeuvYbnE5Pt4fYydi9">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">credential_issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_server_metadata</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;issuer&quot;: &quot;https://issuer.conformance.example.com:9443&quot;,
+  &quot;authorization_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/authorize&quot;,
+  &quot;token_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/token&quot;,
+  &quot;pushed_authorization_request_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/op/par&quot;,
+  &quot;jwks_uri&quot;: &quot;https://issuer.conformance.example.com:9443/jwks&quot;,
+  &quot;grant_types_supported&quot;: [
+    &quot;authorization_code&quot;,
+    &quot;urn:ietf:params:oauth:grant-type:pre-authorized_code&quot;
+  ],
+  &quot;response_types_supported&quot;: [
+    &quot;code&quot;
+  ],
+  &quot;code_challenge_methods_supported&quot;: [
+    &quot;S256&quot;
+  ],
+  &quot;token_endpoint_auth_methods_supported&quot;: [
+    &quot;private_key_jwt&quot;
+  ],
+  &quot;dpop_signing_alg_values_supported&quot;: [
+    &quot;ES256&quot;
+  ],
+  &quot;authorization_details_types_supported&quot;: [
+    &quot;openid_credential&quot;
+  ]
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-UU9PtbsH1FeXdeqy3Up6AkvXVAlBlBs0">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-UU9PtbsH1FeXdeqy3Up6AkvXVAlBlBs0&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.2">RFC8414-3.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">EnsureHttpStatusCodeIs200</div>
+                <div class="log-msg">oauth-authorization-server endpoint returned the expected http status</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-UU9PtbsH1FeXdeqy3Up6AkvXVAlBlBs0">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">http_status</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">200</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">expected_status</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">200</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-dXGXeg0jpAu3FY9wGQ8a0QqoLRjP2eAx">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.2">RFC8414-3.2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">EnsureContentTypeJson</div>
+                <div class="log-msg">endpoint_response Content-Type: header is application/json</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-dXGXeg0jpAu3FY9wGQ8a0QqoLRjP2eAx">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-RNlzmIEm0xfaljIbymgBuS6ovNkHwsVE">
+    <tbody>
+        <tr>
+            <td colspan="3" class="block-title" style="background-color:#9a031e">Verify OAuth Authorization Server Metadata Response</td>
+        </tr>
+    </tbody>
+    
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-8asmipduGf4LvNuvpxQljCGY5m63TZp2">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-8asmipduGf4LvNuvpxQljCGY5m63TZp2&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.3">OID4VCI-1FINAL-12.3</a><a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">ValidateServerMetadataAgainstSchema</div>
+                <div class="log-msg">OAuth Authorization Server metadata input is valid</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-8asmipduGf4LvNuvpxQljCGY5m63TZp2">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">input</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;issuer&quot;: &quot;https://issuer.conformance.example.com:9443&quot;,
+  &quot;authorization_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/authorize&quot;,
+  &quot;token_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/token&quot;,
+  &quot;pushed_authorization_request_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/op/par&quot;,
+  &quot;jwks_uri&quot;: &quot;https://issuer.conformance.example.com:9443/jwks&quot;,
+  &quot;grant_types_supported&quot;: [
+    &quot;authorization_code&quot;,
+    &quot;urn:ietf:params:oauth:grant-type:pre-authorized_code&quot;
+  ],
+  &quot;response_types_supported&quot;: [
+    &quot;code&quot;
+  ],
+  &quot;code_challenge_methods_supported&quot;: [
+    &quot;S256&quot;
+  ],
+  &quot;token_endpoint_auth_methods_supported&quot;: [
+    &quot;private_key_jwt&quot;
+  ],
+  &quot;dpop_signing_alg_values_supported&quot;: [
+    &quot;ES256&quot;
+  ],
+  &quot;authorization_details_types_supported&quot;: [
+    &quot;openid_credential&quot;
+  ]
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">schema_link</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">/json-schemas/rfc8414/oauth_authorization_server_metadata.json</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-ZpTmgos9cnM39v9ke4yIlGE5EGh3d4Wi">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-ZpTmgos9cnM39v9ke4yIlGE5EGh3d4Wi&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.3">OID4VCI-1FINAL-12.3</a><a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.3">OID4VCI-1FINAL-12.2.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckForUnexpectedParametersInServerMetadata</div>
+                <div class="log-msg">No unknown properties were found in the OAuth Authorization Server metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-ZpTmgos9cnM39v9ke4yIlGE5EGh3d4Wi">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">input</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;issuer&quot;: &quot;https://issuer.conformance.example.com:9443&quot;,
+  &quot;authorization_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/authorize&quot;,
+  &quot;token_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/token&quot;,
+  &quot;pushed_authorization_request_endpoint&quot;: &quot;https://issuer.conformance.example.com:9443/op/par&quot;,
+  &quot;jwks_uri&quot;: &quot;https://issuer.conformance.example.com:9443/jwks&quot;,
+  &quot;grant_types_supported&quot;: [
+    &quot;authorization_code&quot;,
+    &quot;urn:ietf:params:oauth:grant-type:pre-authorized_code&quot;
+  ],
+  &quot;response_types_supported&quot;: [
+    &quot;code&quot;
+  ],
+  &quot;code_challenge_methods_supported&quot;: [
+    &quot;S256&quot;
+  ],
+  &quot;token_endpoint_auth_methods_supported&quot;: [
+    &quot;private_key_jwt&quot;
+  ],
+  &quot;dpop_signing_alg_values_supported&quot;: [
+    &quot;ES256&quot;
+  ],
+  &quot;authorization_details_types_supported&quot;: [
+    &quot;openid_credential&quot;
+  ]
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">schema_link</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">/json-schemas/rfc8414/oauth_authorization_server_metadata.json</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-7CSnNqpx6lRup5tFExNbJMdraUq0KSQj">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-7CSnNqpx6lRup5tFExNbJMdraUq0KSQj&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckDiscEndpointAllEndpointsAreHttps</div>
+                <div class="log-msg">authorization_endpoint</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-7CSnNqpx6lRup5tFExNbJMdraUq0KSQj">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">actual</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/authorize</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-sXUL2U3wUThSqqqBvYpJCREFc0KCD1IE">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-sXUL2U3wUThSqqqBvYpJCREFc0KCD1IE&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckDiscEndpointAllEndpointsAreHttps</div>
+                <div class="log-msg">token_endpoint</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-sXUL2U3wUThSqqqBvYpJCREFc0KCD1IE">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">actual</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/token</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-KbFWdiWvJFlapw4YSnjJZuDh8KgAqd2e">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-KbFWdiWvJFlapw4YSnjJZuDh8KgAqd2e&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckDiscEndpointAllEndpointsAreHttps</div>
+                <div class="log-msg">pushed_authorization_request_endpoint</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-KbFWdiWvJFlapw4YSnjJZuDh8KgAqd2e">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">actual</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/op/par</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-OkoBLlFiSlNoU3qwWQpxh3UfMzIQoa8j">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-OkoBLlFiSlNoU3qwWQpxh3UfMzIQoa8j&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#section-12.2.4">OID4VCI-1FINAL-12.2.4</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIEnsureAuthorizationDetailsTypesSupportedContainOpenIdCredentialIfScopeIsMissing</div>
+                <div class="log-msg">Valid &#39;openid_credential&#39; value found in authorization_details_types_supported attribute in oauth authorization server metadata</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-OkoBLlFiSlNoU3qwWQpxh3UfMzIQoa8j">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">authorization_details_types_supported</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">[
+  &quot;openid_credential&quot;
+]</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-N5QJAq5QSlbfwnHcSBe7G8Eq751R617U">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc6749#section-3.3">RFC6749-3.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckDiscEndpointScopesSupportedSyntax</div>
+                <div class="log-msg">authorization server metadata has no scopes_supported (OPTIONAL); nothing to validate</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-N5QJAq5QSlbfwnHcSBe7G8Eq751R617U">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-AHL1OUtKC1Vvmg9UUlraj2sSMd6ZUYCP">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckDiscEndpointLocalesSyntax</div>
+                <div class="log-msg">All ui_locales_supported / claims_locales_supported entries are well-formed BCP47 tags with registered subtags</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-AHL1OUtKC1Vvmg9UUlraj2sSMd6ZUYCP">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-cId28zxv92AH28Dz1AwZanX5vxg0GiuI">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">CheckDiscEndpointLocalesCanonicalCasing</div>
+                <div class="log-msg">All ui_locales_supported / claims_locales_supported entries use canonical BCP47 casing</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-cId28zxv92AH28Dz1AwZanX5vxg0GiuI">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-995StH5sfRz6euWBddJb0Qn4KDdEmZRs">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-995StH5sfRz6euWBddJb0Qn4KDdEmZRs&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-3.3">RFC8414-3.3</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">VCIEnsureAuthorizationServerIssuerMatchesExpected</div>
+                <div class="log-msg">Authorization server metadata issuer matches the identifier it was retrieved for</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-995StH5sfRz6euWBddJb0Qn4KDdEmZRs">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">issuer</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-id9W4ZuTAVAEXzL5NyxT0nsQXMe73GTq">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-id9W4ZuTAVAEXzL5NyxT0nsQXMe73GTq&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">FetchServerKeys</div>
+                <div class="log-msg">Fetching server key</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-id9W4ZuTAVAEXzL5NyxT0nsQXMe73GTq">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">jwks_uri</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/jwks</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-gGpCVL8pKCGnfzvwNLEFja11mTPqn5CT">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-gGpCVL8pKCGnfzvwNLEFja11mTPqn5CT&#39;)">(4) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                <span class="log-http">
+                        
+                        
+                        
+                        
+                        
+                        
+                </span>
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">FetchServerKeys</div>
+                <div class="log-msg">HTTP request</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-gGpCVL8pKCGnfzvwNLEFja11mTPqn5CT">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">request_uri</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">https://issuer.conformance.example.com:9443/jwks</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_method</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">GET</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_headers</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;Accept&quot;: &quot;text/plain, application/json, application/yaml, application/*+json, */*&quot;,
+  &quot;Content-Length&quot;: &quot;0&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">request_body</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text"></pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-ISwfXLBNIJYjXSyMhNLZsD1SDrUoZPob">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-ISwfXLBNIJYjXSyMhNLZsD1SDrUoZPob&#39;)">(4) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                <span class="log-http">
+                        
+                        <span class="label bg-info">RESPONSE</span>
+                        
+                        
+                        
+                        
+                </span>
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">FetchServerKeys</div>
+                <div class="log-msg">HTTP response</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-ISwfXLBNIJYjXSyMhNLZsD1SDrUoZPob">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">response_status_code</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">200 OK</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_status_text</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">OK</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_headers</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;server&quot;: &quot;nginx/1.29.8&quot;,
+  &quot;date&quot;: &quot;Thu, 03 Dec 2026 15:29:35 GMT&quot;,
+  &quot;content-type&quot;: &quot;application/json&quot;,
+  &quot;content-length&quot;: &quot;188&quot;,
+  &quot;connection&quot;: &quot;keep-alive&quot;
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">response_body</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">{&quot;keys&quot;:[{&quot;kty&quot;:&quot;EC&quot;,&quot;use&quot;:&quot;sig&quot;,&quot;alg&quot;:&quot;ES256&quot;,&quot;kid&quot;:&quot;issuer-signing-1&quot;,&quot;crv&quot;:&quot;P-256&quot;,&quot;x&quot;:&quot;WrX4Hm_rnuRdIFiPGxXCjZOzjV2WJz6Y1mvWo46wu4M&quot;,&quot;y&quot;:&quot;Bg23tKfIbxAq9cXBOCmMlCbf-hccTHw2YQRQ2V6Ge1k&quot;}]}</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-n90rhTgKQMf8zOlvlXJFw3cFjgc2tFBi">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-n90rhTgKQMf8zOlvlXJFw3cFjgc2tFBi&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">FetchServerKeys</div>
+                <div class="log-msg">Found JWK set string</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-n90rhTgKQMf8zOlvlXJFw3cFjgc2tFBi">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">jwk_string</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">{&quot;keys&quot;:[{&quot;kty&quot;:&quot;EC&quot;,&quot;use&quot;:&quot;sig&quot;,&quot;alg&quot;:&quot;ES256&quot;,&quot;kid&quot;:&quot;issuer-signing-1&quot;,&quot;crv&quot;:&quot;P-256&quot;,&quot;x&quot;:&quot;WrX4Hm_rnuRdIFiPGxXCjZOzjV2WJz6Y1mvWo46wu4M&quot;,&quot;y&quot;:&quot;Bg23tKfIbxAq9cXBOCmMlCbf-hccTHw2YQRQ2V6Ge1k&quot;}]}</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-pKouq01oMbP6AuffxQNp35Pt3Mmix6iZ">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-pKouq01oMbP6AuffxQNp35Pt3Mmix6iZ&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">FetchServerKeys</div>
+                <div class="log-msg">Found server JWK set</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-pKouq01oMbP6AuffxQNp35Pt3Mmix6iZ">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">server_jwks</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    <pre class="more-json prettyprint lang-javascript">{
+  &quot;keys&quot;: [
+    {
+      &quot;kty&quot;: &quot;EC&quot;,
+      &quot;use&quot;: &quot;sig&quot;,
+      &quot;alg&quot;: &quot;ES256&quot;,
+      &quot;kid&quot;: &quot;issuer-signing-1&quot;,
+      &quot;crv&quot;: &quot;P-256&quot;,
+      &quot;x&quot;: &quot;WrX4Hm_rnuRdIFiPGxXCjZOzjV2WJz6Y1mvWo46wu4M&quot;,
+      &quot;y&quot;: &quot;Bg23tKfIbxAq9cXBOCmMlCbf-hccTHw2YQRQ2V6Ge1k&quot;
+    }
+  ]
+}</pre>
+                                    
+                                    
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-4pjqBH2Z3ZM5oT5nVJMtxTsLYZRWML5R">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc8414#section-2">RFC8414-2</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">ValidateServerJWKs</div>
+                <div class="log-msg">Valid server JWKs: keys are valid JSON, contain the required fields and are correctly encoded using unpadded base64url</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-4pjqBH2Z3ZM5oT5nVJMtxTsLYZRWML5R">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-w5sw4PqkR7j4eoNzNtWtLqFWTTP3kgrj">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-success">SUCCESS</span>
+
+                
+
+                
+                <div>
+                    <a class="label requirement" target="_blank" href="https://tools.ietf.org/html/rfc7518#section-6.3.2.1">RFC7518-6.3.2.1</a>
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">EnsureServerJwksDoesNotContainPrivateOrSymmetricKeys</div>
+                <div class="log-msg">Jwks does not contain any private or symmetric keys</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-w5sw4PqkR7j4eoNzNtWtLqFWTTP3kgrj">
+                    
+
+                    
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-z9P3pBIuMO3wi2dJ3Aiq5C4Ff0hU1T2f">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:35</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-z9P3pBIuMO3wi2dJ3Aiq5C4Ff0hU1T2f&#39;)">(1) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                <span class="label result-finished">FINISHED</span>
+
+                
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">oid4vci-1_0-issuer-metadata-test</div>
+                <div class="log-msg">Test has run to completion</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-z9P3pBIuMO3wi2dJ3Aiq5C4Ff0hU1T2f">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">testmodule_result</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">PASSED</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+    <div class="log-item">
+<table cellpadding="0" cellspacing="0" id="3j65dMtRssgFI35-UDiESymlDjE0x883zQ7yTkyoDbhyQmCP">
+    
+    <tbody>
+        <tr class="log-entry-title">
+
+            <td class="col-1">
+                <span>2026-12-03 15:29:36</span>
+                <div>
+                    <a class="more-btn" href="javascript:moreClicked(&#39;3j65dMtRssgFI35-UDiESymlDjE0x883zQ7yTkyoDbhyQmCP&#39;)">(2) More</a>
+                </div>
+            </td>
+
+            <td class="col-2 labelCollection">
+                
+
+                
+
+                
+                <div>
+                    
+                </div>
+            </td>
+
+            <td class="col-3">
+                <div class="log-src">TEST-RUNNER</div>
+                <div class="log-msg">Alias has now been claimed by another test</div>
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="3">
+                <div class="more" id="more_3j65dMtRssgFI35-UDiESymlDjE0x883zQ7yTkyoDbhyQmCP">
+                    
+
+                    <table>
+                        <tr class="more-row">
+                            <td class="more-key">alias</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">siros-issuer-core-vci-test</pre>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="more-row">
+                            <td class="more-key">new_test_id</td>
+                            <td class="more-value">
+                                <div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <pre class="more-text">PWm2X7Xl0v7S5aB</pre>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+<a href="#testresultsheader" id="fixedtoplink">Test Results</a>
+<!-- siros:brand:body-end -->
+</div>
+<footer class="siros-report-footer"><div class="sfi"><div class="sfa"><p class="sfo"><a href="https://siros.org">SIROS Foundation</a></p><a href="mailto:info@siros.org">info@siros.org</a><address>Bredgränd 4<br>111 30 Stockholm<br>Sweden</address></div><nav class="sfn"><a href="https://siros.org">SIROS Foundation</a><a href="https://developers.siros.org">Developer Docs</a><a href="https://compliance.siros.org">Compliance</a><a href="https://trust.siros.org">Trust Lists</a><a href="https://www.certification.openid.net/">OpenID Conformance</a><a href="https://github.com/sirosfoundation" aria-label="SIROS Foundation on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 .5C5.73.5.66 5.57.66 11.84c0 5.02 3.25 9.27 7.76 10.77.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.16.69-3.83-1.52-3.83-1.52-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.52-.29-5.18-1.26-5.18-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.16.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.8 1.17 3.04 0 4.35-2.67 5.31-5.21 5.59.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.66.79.55 4.5-1.5 7.75-5.75 7.75-10.77C23.34 5.57 18.27.5 12 .5Z"/></svg></a></nav></div><div class="sfi"><p class="sbi">Generated by <a href="https://github.com/sirosfoundation/siros-conformance">siros-conformance</a></p></div></footer>
+<!-- /siros:brand:body-end -->
+</body>
+</html>
