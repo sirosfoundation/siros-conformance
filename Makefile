@@ -1,6 +1,7 @@
 .PHONY: install up-issuer up-verifier up-verifier-core up-issuer-core up-wallet up-android up-mini-wallet down test-issuer test-verifier test-verifier-core test-issuer-core \
 	test-wallet test-wallet-vci test-wallet-vp \
 	test-mini-wallet test-mini-wallet-vci test-mini-wallet-vp \
+	up-cli-wallet test-cli-wallet test-cli-wallet-vci test-cli-wallet-vp \
 	test-android test-android-vci test-android-vp
 
 COMPOSE := docker compose
@@ -77,6 +78,30 @@ test-mini-wallet-vci:
 
 test-mini-wallet-vp:
 	NODE_TLS_REJECT_UNAUTHORIZED=0 npx playwright test specs/conformance/mini-wallet-vp.spec.ts
+
+# ── CLI wallet tests (siros-walletd on the host) ───────────────────────────
+# The CLI wallet as the wallet under test: the stack's wallet-frontend
+# and wallet-backend disabled (compose/cli-wallet.yml), siros-walletd
+# running on the HOST (the deb's deployment model), driven through the
+# control API the `siros-wallet` binary drives.
+# Start the wallet first (from the siros-wallet-cli checkout):
+#   cargo build -p siros-walletd && \
+#   ./target/debug/siros-walletd --config conformance/walletd.toml &
+
+CLI_WALLET := -f compose/wallet.yml -f compose/cli-wallet.yml
+
+.PHONY: up-cli-wallet test-cli-wallet test-cli-wallet-vci test-cli-wallet-vp
+
+up-cli-wallet:
+	$(COMPOSE) $(CLI_WALLET) $(GO_TRUST) $(VC_SERVICES) $(CONFORMANCE) up -d
+
+test-cli-wallet: test-cli-wallet-vci test-cli-wallet-vp
+
+test-cli-wallet-vci:
+	NODE_TLS_REJECT_UNAUTHORIZED=0 npx playwright test specs/conformance/cli-wallet.spec.ts
+
+test-cli-wallet-vp:
+	NODE_TLS_REJECT_UNAUTHORIZED=0 npx playwright test specs/conformance/cli-wallet-vp.spec.ts
 
 # ── Android wallet tests (via ADB / Waydroid) ───────────────────────────────
 up-android:
