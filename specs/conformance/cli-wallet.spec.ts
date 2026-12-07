@@ -174,12 +174,14 @@ async function answerAsks(
             const ask = JSON.parse(line.slice(6));
             const kind = ask.kind ?? ask.type ?? '';
             if (kind === 'selection') {
-              // The match's credential choice: the suite's runs
-              // auto-pick the first candidate (the walking cut's own
-              // behavior — a human picks when the CLI is attached).
+              // The match's credential choice: the harness picks the
+              // NEWEST candidate — each variant's pre-load is the
+              // store's freshest record, exactly the credential the
+              // run intends (a human picks when the CLI is attached).
+              const candidates = ask.prompt?.candidates ?? [];
               await walletCall('POST', `asks/${ask.id}/answer`, {
                 kind: 'selection',
-                pick: 0,
+                pick: Math.max(0, candidates.length - 1),
               });
               answered++;
               continue;

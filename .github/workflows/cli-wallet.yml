@@ -185,6 +185,21 @@ jobs:
           TARGET_REPO: ${{ inputs.target-repo || '' }}
           TARGET_PR: ${{ inputs.target-pr || '' }}
 
+      - name: Restart the wallet with a clean store (the VP half)
+        run: |
+          # The presentation's credential selection: each variant's
+          # pre-load is the store's freshest record — the halves start
+          # from a clean store so the selection's "freshest" is exactly
+          # the half's own pre-load.
+          [ -f /tmp/siros-walletd.pid ] && kill "$(cat /tmp/siros-walletd.pid)" 2>/dev/null || true
+          sleep 2
+          rm -f siros-wallet-cli/conformance-store.jwe
+          cd siros-wallet-cli
+          ./target/debug/siros-walletd --config conformance/walletd.toml &
+          echo $! > /tmp/siros-walletd.pid
+          timeout 60 bash -c 'until curl -sf http://localhost:3011/healthz 2>/dev/null; do sleep 2; done'
+          echo "The wallet restarted with a clean store"
+
       - name: Run the OID4VP conformance tests
         continue-on-error: true
         run: npx playwright test specs/conformance/cli-wallet-vp.spec.ts ${{ inputs.variant-filter && format('--grep "{0}"', inputs.variant-filter) || '' }}

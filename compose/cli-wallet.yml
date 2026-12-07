@@ -29,6 +29,24 @@ services:
   wallet-backend:
     profiles: ["disabled"]
 
+  # The mdoc CRL leg (ISO 18013-5 §9.3.2: the document signer
+  # certificate's CRL distribution point): the suite BAKES the CRLDP
+  # into its own mdoc certificates as a PLAIN http URL —
+  # fintechlabs.base_http_url, "the one URL that convention requires
+  # be http" (the suite's own application.properties). Empty (the
+  # default) means the https base with the scheme stripped — a plain
+  # request to the suite's TLS port, which the nginx rightly answers
+  # 400. The suite's own server already serves /mdoc-iaca.crl on its
+  # plain port: this names THAT origin, so the suite's fetch answers
+  # from itself (found driving the mdoc VP variant: every positive
+  # module WARNED on the unreachable CRL).
+  conformance-suite-server:
+    environment:
+      FINTECHLABS_BASE_HTTP_URL: http://localhost:8080
+      # The binding in the canonical form too (spring's relaxed env
+      # naming): the JSON source is binding-proof.
+      SPRING_APPLICATION_JSON: '{"fintechlabs":{"base_http_url":"http://localhost:8080"}}'
+
   # The backend's PDP proxy, reconstituted: the engine's PDP speaks
   # the backend's route shape ({base}/v1/evaluate, /v1/resolve — the
   # family's posture: the PDP goes through the backend's proxy), but
