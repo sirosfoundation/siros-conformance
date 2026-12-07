@@ -56,14 +56,16 @@ services:
   # ignoreHTTPSErrors. The CLI wallet's engine (native rustls) needs
   # a TRUSTABLE cert: the compose profile mounts one with the right
   # SAN (localhost.emobix.co.uk), signed by the local CA the host
-  # trusts. The environment preparation (the one-time setup):
-  #   sudo cp /tmp/opencode/conformance-pki/ca.crt \
-  #     /usr/local/share/ca-certificates/conformance-local-ca.crt
+  # trusts. The PKI directory (CONFORMANCE_PKI_DIR; the local runs'
+  # default /tmp/opencode/conformance-pki, the CI's own generation):
+  #   CONFORMANCE_PKI_DIR=<dir> make up-cli-wallet
+  # The environment preparation (the one-time setup):
+  #   sudo cp <dir>/ca.crt /usr/local/share/ca-certificates/conformance-local-ca.crt
   #   sudo update-ca-certificates
   conformance-suite-nginx:
     volumes:
-      - /tmp/opencode/conformance-pki/server.crt:/etc/ssl/certs/nginx-selfsigned.crt:ro
-      - /tmp/opencode/conformance-pki/server.key:/etc/ssl/private/nginx-selfsigned.key:ro
+      - ${CONFORMANCE_PKI_DIR:-/tmp/opencode/conformance-pki}/server.crt:/etc/ssl/certs/nginx-selfsigned.crt:ro
+      - ${CONFORMANCE_PKI_DIR:-/tmp/opencode/conformance-pki}/server.key:/etc/ssl/private/nginx-selfsigned.key:ro
 
 networks:
   conformance-network:

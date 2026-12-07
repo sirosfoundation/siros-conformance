@@ -173,6 +173,17 @@ async function answerAsks(
           } else if (line.startsWith('data: ') && event === 'ask') {
             const ask = JSON.parse(line.slice(6));
             const kind = ask.kind ?? ask.type ?? '';
+            if (kind === 'selection') {
+              // The match's credential choice: the suite's runs
+              // auto-pick the first candidate (the walking cut's own
+              // behavior — a human picks when the CLI is attached).
+              await walletCall('POST', `asks/${ask.id}/answer`, {
+                kind: 'selection',
+                pick: 0,
+              });
+              answered++;
+              continue;
+            }
             if (kind === 'authorization') {
               const url = ask.prompt?.url ?? '';
               if (url) {

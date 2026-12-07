@@ -1,0 +1,246 @@
+name: CLI Wallet Conformance
+
+# The family's fourth harness in CI: siros-walletd as the wallet under
+# test, running ON THE RUNNER (the deb's deployment model — the same
+# binary the packaging ships), the spec driving it through the control
+# API the `siros-wallet` binary drives. The stack is the family's own
+# (the cli-wallet overlay: wallet-frontend and wallet-backend
+# disabled, the PDP proxy rebuilt in front of go-trust-allow, the
+# suite's nginx serving a properly SAN'd locally-CA'd cert so the
+# native rustls client verifies — no ignoreHTTPSErrors).
+#
+# The zero-secrets posture holds: nothing dispatches cross-repo; the
+# run is on-demand (workflow_dispatch), on the profile's own files
+# (push), and weekly. A wallet-side change is exercised by passing
+# wallet-repo/wallet-ref (a PR checkout) — the same pattern the other
+# harnesses' image overrides play.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target-repo:
+        description: 'Post summary comment to this repo (owner/repo)'
+        required: false
+        default: ''
+        type: string
+      target-pr:
+        description: 'PR number to comment on (empty = latest open PR)'
+        required: false
+        default: ''
+        type: string
+      wallet-repo:
+        description: 'The CLI wallet repo (default sirosfoundation/siros-wallet-cli)'
+        required: false
+        default: 'sirosfoundation/siros-wallet-cli'
+        type: string
+      wallet-ref:
+        description: 'The CLI wallet ref to build (default main)'
+        required: false
+        default: 'main'
+        type: string
+      variant-filter:
+        description: 'Playwright --grep filter for variant selection'
+        required: false
+        default: ''
+        type: string
+  schedule:
+    - cron: '0 7 * * 1'  # Weekly Monday 07:00 UTC
+  push:
+    branches: [main]
+    paths:
+      - 'specs/conformance/cli-wallet.spec.ts'
+      - 'specs/conformance/cli-wallet-vp.spec.ts'
+      - 'compose/cli-wallet.yml'
+      - 'compose/pdp-proxy.conf'
+      - 'configs/conformance/vci-wallet-config.json'
+      - 'configs/conformance/vp-wallet-config.json'
+      - '.github/workflows/cli-wallet.yml'
+
+concurrency:
+  group: cli-wallet-conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  cli-wallet-conformance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      pages-url: ${{ steps.pages.outputs.PAGES_URL }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Add /etc/hosts entry
+        run: echo "127.0.0.1 localhost.emobix.co.uk" | sudo tee -a /etc/hosts
+
+      - name: Checkout the CLI wallet
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.wallet-repo || 'sirosfoundation/siros-wallet-cli' }}
+          ref: ${{ inputs.wallet-ref || 'main' }}
+          path: siros-wallet-cli
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: siros-wallet-cli
+          # The pin's git checkout (siros-wallet-core) is content-keyed
+          # by the lock; the cache key follows it.
+          key: wallet-core-pin
+
+      - name: Build the wallet service
+        run: cargo build -p siros-walletd --locked
+        working-directory: siros-wallet-cli
+
+      - name: Generate the conformance PKI
+        run: |
+          PKI_DIR="$RUNNER_TEMP/conformance-pki"
+          mkdir -p "$PKI_DIR"
+          openssl req -x509 -newkey rsa:2048 \
+            -keyout "$PKI_DIR/ca.key" -out "$PKI_DIR/ca.crt" -days 3650 \
+            -subj '/CN=Conformance Local CA' -nodes
+          openssl req -newkey rsa:2048 \
+            -keyout "$PKI_DIR/server.key" -out "$PKI_DIR/server.csr" -days 3650 \
+            -subj '/CN=localhost.emobix.co.uk' -nodes
+          printf 'subjectAltName = DNS:localhost.emobix.co.uk, DNS:localhost, IP:127.0.0.1\n' \
+            > "$PKI_DIR/san.cnf"
+          openssl x509 -req -in "$PKI_DIR/server.csr" \
+            -CA "$PKI_DIR/ca.crt" -CAkey "$PKI_DIR/ca.key" -CAcreateserial \
+            -out "$PKI_DIR/server.crt" -days 3650 -extfile "$PKI_DIR/san.cnf"
+          # The native trust: the CA in the system store (the wallet's
+          # engine reads the system roots beside Mozilla's — the
+          # desktop-wallet posture).
+          sudo cp "$PKI_DIR/ca.crt" /usr/local/share/ca-certificates/conformance-local-ca.crt
+          sudo update-ca-certificates
+          echo "CONFORMANCE_PKI_DIR=$PKI_DIR" >> "$GITHUB_ENV"
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull images
+        run: |
+          docker compose \
+            -f compose/wallet.yml \
+            -f compose/cli-wallet.yml \
+            -f compose/go-trust.yml \
+            -f compose/vc-services.yml \
+            -f compose/conformance-suite.yml \
+            pull
+
+      - name: Start services
+        run: |
+          docker compose \
+            -f compose/wallet.yml \
+            -f compose/cli-wallet.yml \
+            -f compose/go-trust.yml \
+            -f compose/vc-services.yml \
+            -f compose/conformance-suite.yml \
+            up -d
+          echo "Waiting for go-trust-allow..."
+          timeout 120 bash -c 'until curl -sf http://localhost:9095/healthz 2>/dev/null; do sleep 5; done'
+          echo "Waiting for the PDP proxy (the backend's route shape)..."
+          timeout 60 bash -c 'until curl -sf -X POST http://localhost:9096/v1/evaluate -H "Content-Type: application/json" -d "{\"subject\":{\"type\":\"key\",\"id\":\"https://localhost.emobix.co.uk:8443/test/a/x/\"},\"resource\":{\"type\":\"credential-issuer\",\"id\":\"x\"},\"action\":{\"name\":\"credential-issuer\"}}" -o /dev/null; do sleep 5; done'
+          echo "Waiting for conformance suite..."
+          timeout 180 bash -c 'until curl -fsk https://localhost.emobix.co.uk:8443/login.html; do sleep 10; done'
+          echo "All services ready"
+
+      - name: Start the wallet service
+        working-directory: siros-wallet-cli
+        run: |
+          ./target/debug/siros-walletd --config conformance/walletd.toml &
+          echo $! > /tmp/siros-walletd.pid
+          timeout 60 bash -c 'until curl -sf http://localhost:3011/healthz 2>/dev/null; do sleep 2; done'
+          echo "The wallet is up"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npx playwright install chromium --with-deps
+
+      - name: Run the OID4VCI conformance tests
+        continue-on-error: true
+        run: npx playwright test specs/conformance/cli-wallet.spec.ts ${{ inputs.variant-filter && format('--grep "{0}"', inputs.variant-filter) || '' }}
+        env:
+          NODE_TLS_REJECT_UNAUTHORIZED: '0'
+          CONFORMANCE_URL: https://localhost.emobix.co.uk:8443/
+          CLI_WALLET_URL: http://localhost:3011/
+          CONFORMANCE_RESULTS_DIR: ./conformance-results
+          TARGET_REPO: ${{ inputs.target-repo || '' }}
+          TARGET_PR: ${{ inputs.target-pr || '' }}
+
+      - name: Run the OID4VP conformance tests
+        continue-on-error: true
+        run: npx playwright test specs/conformance/cli-wallet-vp.spec.ts ${{ inputs.variant-filter && format('--grep "{0}"', inputs.variant-filter) || '' }}
+        env:
+          NODE_TLS_REJECT_UNAUTHORIZED: '0'
+          CONFORMANCE_URL: https://localhost.emobix.co.uk:8443/
+          CLI_WALLET_URL: http://localhost:3011/
+          CONFORMANCE_RESULTS_DIR: ./conformance-results
+          TARGET_REPO: ${{ inputs.target-repo || '' }}
+          TARGET_PR: ${{ inputs.target-pr || '' }}
+
+      - name: Publish results to GitHub Pages
+        if: always()
+        id: pages
+        run: |
+          ls conformance-results/*-summary.json 2>/dev/null || exit 0
+          node scripts/publish-pages.mjs ./conformance-results
+
+      - name: Generate job summary
+        if: always()
+        run: |
+          ls conformance-results/*-summary.json 2>/dev/null || exit 0
+          ARGS=(./conformance-results)
+          ARGS+=(--run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+          if [ -n "${{ steps.pages.outputs.PAGES_URL }}" ]; then
+            ARGS+=(--pages-url "${{ steps.pages.outputs.PAGES_URL }}")
+          fi
+          node scripts/generate-summary.mjs "${ARGS[@]}" >> $GITHUB_STEP_SUMMARY
+
+      - name: Post summary comment
+        if: always()
+        run: |
+          # The summary-comment flow is post-summary.yml's (the receiver
+          # that posts to the target repo); this run only writes the
+          # TARGET_REPO/TARGET_PR metadata into the summaries the specs
+          # produce — the same handoff wallet.yml uses.
+          ls conformance-results/*-summary.json 2>/dev/null || exit 0
+          echo "Summaries carry TARGET_REPO=${TARGET_REPO:-} TARGET_PR=${TARGET_PR:-}"
+
+      - name: Stop the wallet service
+        if: always()
+        run: |
+          [ -f /tmp/siros-walletd.pid ] && kill "$(cat /tmp/siros-walletd.pid)" 2>/dev/null || true
+
+      - name: Upload conformance reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cli-wallet-conformance-report
+          path: conformance-results/
+          retention-days: 90
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cli-wallet-playwright-report
+          path: playwright-report/
+          retention-days: 30
