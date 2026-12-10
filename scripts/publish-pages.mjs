@@ -106,7 +106,7 @@ const SIROS_CSS = `
   .cbar-legend .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .cbar-wrap { min-width: 180px; }
 `;
-const PROFILE_LABELS = { 'wallet-vci': 'OID4VCI Wallet', 'wallet-vp': 'OID4VP Wallet', 'issuer': 'OID4VCI Issuer', 'issuer-core': 'OID4VCI Issuer — core (the raw Rust issuer)', 'verifier': 'OID4VP Verifier', 'siros-verifier-core': 'OID4VP Verifier — core (the raw Rust verifier)', 'mini-wallet': 'OID4VCI Wallet — mini (the raw Rust engine)', 'mini-wallet-vp': 'OID4VP Wallet — mini (the raw Rust engine)' };
+const PROFILE_LABELS = { 'wallet-vci': 'OID4VCI Wallet', 'wallet-vp': 'OID4VP Wallet', 'issuer': 'OID4VCI Issuer', 'issuer-core': 'OID4VCI Issuer — core (the raw Rust issuer)', 'verifier': 'OID4VP Verifier', 'siros-verifier-core': 'OID4VP Verifier — core (the raw Rust verifier)', 'mini-wallet': 'OID4VCI Wallet — mini (the raw Rust engine)', 'mini-wallet-vp': 'OID4VP Wallet — mini (the raw Rust engine)', 'cli-wallet': 'OID4VCI Wallet — the CLI wallet (siros-walletd)', 'cli-wallet-vp': 'OID4VP Wallet — the CLI wallet (siros-walletd)' };
 
 // Two summary naming shapes exist. The wallet and verifier harnesses end
 // the filename in -summary.json (mini-wallet-vci-<planId>-summary.json,

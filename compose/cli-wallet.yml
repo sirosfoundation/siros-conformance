@@ -1,0 +1,90 @@
+# CLI wallet overlay (siros-walletd as the wallet under test)
+#
+# Composed on top of wallet.yml: the wallet-frontend and
+# wallet-backend services move to the "disabled" profile (the same
+# overlay trick the mini-wallet uses). The CLI wallet itself runs
+# on the HOST (the deb's deployment model — the systemd user
+# service), its config pointing at the stack's localhost ports; the
+# spec drives it at CLI_WALLET_URL.
+#
+# The wallet under test: siros-walletd — the engine in-process,
+# the control API driven by the spec through the same surface the
+# `siros-wallet` binary drives. The spec answers the asks through
+# the real SSE + answer routes (no auto-consent hack: the engine's
+# asks are real, the harness answers them through the API the CLI
+# uses).
+#
+# Start the stack:
+#   make up-cli-wallet
+# Start the wallet (from the siros-wallet-cli checkout):
+#   cargo build -p siros-walletd && \
+#   ./target/debug/siros-walletd --config conformance/walletd.toml &
+# Run the suite:
+#   make test-cli-wallet-vci
+
+services:
+  # Replaced by the CLI wallet on the host.
+  wallet-frontend:
+    profiles: ["disabled"]
+  wallet-backend:
+    profiles: ["disabled"]
+
+  # The mdoc CRL leg (ISO 18013-5 §9.3.2: the document signer
+  # certificate's CRL distribution point): the suite BAKES the CRLDP
+  # into its own mdoc certificates as a PLAIN http URL —
+  # fintechlabs.base_http_url, "the one URL that convention requires
+  # be http" (the suite's own application.properties). Empty (the
+  # default) means the https base with the scheme stripped — a plain
+  # request to the suite's TLS port, which the nginx rightly answers
+  # 400. The suite's own server already serves /mdoc-iaca.crl on its
+  # plain port: this names THAT origin, so the suite's fetch answers
+  # from itself (found driving the mdoc VP variant: every positive
+  # module WARNED on the unreachable CRL).
+  conformance-suite-server:
+    environment:
+      FINTECHLABS_BASE_HTTP_URL: http://localhost:8080
+      # The binding in the canonical form too (spring's relaxed env
+      # naming): the JSON source is binding-proof.
+      SPRING_APPLICATION_JSON: '{"fintechlabs":{"base_http_url":"http://localhost:8080"}}'
+
+  # The backend's PDP proxy, reconstituted: the engine's PDP speaks
+  # the backend's route shape ({base}/v1/evaluate, /v1/resolve — the
+  # family's posture: the PDP goes through the backend's proxy), but
+  # this profile has no wallet-backend (the overlay trick — nothing
+  # owns a tenant here). The proxy is rebuilt in front of the stack's
+  # go-trust-allow (always-trusted, the AuthZEN /evaluation): the
+  # shape is the backend's, the decision is the stack's own PDP.
+  # The walletd's conformance config points pdp_url at the published
+  # port (http://localhost:9096).
+  pdp-proxy:
+    image: nginx:1.29-alpine
+    container_name: cli-wallet-pdp-proxy
+    ports:
+      - "9096:80"
+    depends_on:
+      go-trust-allow:
+        condition: service_healthy
+    volumes:
+      - ./pdp-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - conformance-network
+
+  # The suite's nginx serves its own self-signed cert (CN=localhost,
+  # no SAN) — the browser wallets pass because Playwright sets
+  # ignoreHTTPSErrors. The CLI wallet's engine (native rustls) needs
+  # a TRUSTABLE cert: the compose profile mounts one with the right
+  # SAN (localhost.emobix.co.uk), signed by the local CA the host
+  # trusts. The PKI directory (CONFORMANCE_PKI_DIR; the local runs'
+  # default /tmp/opencode/conformance-pki, the CI's own generation):
+  #   CONFORMANCE_PKI_DIR=<dir> make up-cli-wallet
+  # The environment preparation (the one-time setup):
+  #   sudo cp <dir>/ca.crt /usr/local/share/ca-certificates/conformance-local-ca.crt
+  #   sudo update-ca-certificates
+  conformance-suite-nginx:
+    volumes:
+      - ${CONFORMANCE_PKI_DIR:-/tmp/opencode/conformance-pki}/server.crt:/etc/ssl/certs/nginx-selfsigned.crt:ro
+      - ${CONFORMANCE_PKI_DIR:-/tmp/opencode/conformance-pki}/server.key:/etc/ssl/private/nginx-selfsigned.key:ro
+
+networks:
+  conformance-network:
+    driver: bridge

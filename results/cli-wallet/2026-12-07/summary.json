@@ -1,0 +1,459 @@
+{
+ "run": "the CLI wallet \u2014 the full OIDF wallet plans (the eight-variant record) + the CS-12 reconciliation rerun",
+ "date": "2026-12-07",
+ "suite": {
+  "url": "https://localhost.emobix.co.uk:8443/",
+  "version": "5.3.4",
+  "plans": [
+   "oid4vci-1_0-wallet-test-plan",
+   "oid4vp-1final-wallet-test-plan",
+   "oid4vp-1final-wallet-haip-test-plan"
+  ],
+  "aliases": [
+   "siros-wallet-vci-test",
+   "siros-wallet-vp-test",
+   "siros-wallet-vp-mdoc-test"
+  ]
+ },
+ "wallet": {
+  "harness": "siros-walletd on the host (the deb's deployment model), driven through its own control API",
+  "engine": "siros-wallet-core @ 515e333fd559a2956863e5a36ff3a24c3d77ef2c",
+  "service": "siros-wallet-cli @ the OIDF-conformance + custody-rung commits (through 895c571)",
+  "profile": "cli-wallet (wallet-frontend and wallet-backend disabled; the wallet's own device key registered per run \u2014 the private half never leaves the WSCD; the asks answered over the real SSE; the system browser OFF \u2014 every browser leg driven headless; the confirmed erase between the VP variants so each variant's pre-load is the store's only credential)"
+ },
+ "published": {
+  "pages_url": "https://conformance.siros.org/runs/cli-wallet-2026-12-07/",
+  "index": "https://conformance.siros.org/"
+ },
+ "reconciliation": {
+  "occasion": "issuer-core v0.8.0 (PR #67, #64-#66 closed) \u2014 the TS12 publication surface landed",
+  "verdict": "no wire drift: the wallet's HTTP traffic satisfies every applicable module of all eight variants",
+  "note": "one deferred-variant module interrupted by an alias conflict from a colliding orphaned harness runner (the harness launch's own bug, fixed); its clean rerun green. The wallet's traffic in the interrupted module was complete and correct per the suite's own detection ('Detected completed resource endpoint call')."
+ },
+ "plans": [
+  {
+   "plan": "oid4vci-1_0-wallet-test-plan",
+   "variant": "sd_jwt_vc / pre_authorized_code / immediate / issuer_initiated",
+   "plan_id": "6smqGZ7AcPBn8",
+   "report": "conformance-report-6smqGZ7AcPBn8.zip",
+   "total": 4,
+   "passed": 4,
+   "modules": [
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance-notification",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-happy-path-with-scopes-without-authorization-details-in-token-response",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-batch-credential-issuance",
+     "result": "PASSED"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vci-1_0-wallet-test-plan",
+   "variant": "sd_jwt_vc / pre_authorized_code / deferred / issuer_initiated",
+   "plan_id": "9m4Vb94TFOoEm",
+   "report": "conformance-report-9m4Vb94TFOoEm.zip",
+   "total": 4,
+   "passed": 4,
+   "modules": [
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance-notification",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-happy-path-with-scopes-without-authorization-details-in-token-response",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-batch-credential-issuance",
+     "result": "PASSED"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vci-1_0-wallet-test-plan",
+   "variant": "sd_jwt_vc / authorization_code / immediate / issuer_initiated",
+   "plan_id": "gt0G2U9kFt0oQ",
+   "report": "conformance-report-gt0G2U9kFt0oQ.zip",
+   "total": 4,
+   "passed": 4,
+   "modules": [
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance-notification",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-happy-path-with-scopes-without-authorization-details-in-token-response",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-batch-credential-issuance",
+     "result": "PASSED"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vci-1_0-wallet-test-plan",
+   "variant": "sd_jwt_vc / authorization_code / deferred / issuer_initiated",
+   "plan_id": "4qkIEG7QFocgu",
+   "report": "conformance-report-4qkIEG7QFocgu.zip",
+   "total": 4,
+   "passed": 4,
+   "modules": [
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-credential-issuance-notification",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-happy-path-with-scopes-without-authorization-details-in-token-response",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vci-1_0-wallet-test-batch-credential-issuance",
+     "result": "PASSED"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vp-1final-wallet-test-plan",
+   "variant": "sd_jwt_vc / x509_san_dns / direct_post / request_uri_signed / plain_vp",
+   "plan_id": "GWyiakTTnEqMc",
+   "report": "conformance-report-GWyiakTTnEqMc.zip",
+   "total": 16,
+   "passed": 16,
+   "modules": [
+    {
+     "module": "oid4vp-1final-wallet-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-alternate-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-request-uri-method-post",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-fewer-claims-than-available",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-optional-credential-set",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-no-claims-in-dcql-query",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-signature",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-mismatched-client-id",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-redirect-uri-with-direct-post",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-nonce",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-client-id-prefix",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-unknown-transaction-data-type",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-required-non-matching-credential",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-claim-not-in-credential",
+     "result": "REVIEW"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vp-1final-wallet-test-plan",
+   "variant": "sd_jwt_vc / x509_san_dns / direct_post.jwt / request_uri_signed / plain_vp",
+   "plan_id": "2S2oQNejY2vOK",
+   "report": "conformance-report-2S2oQNejY2vOK.zip",
+   "total": 17,
+   "passed": 17,
+   "modules": [
+    {
+     "module": "oid4vp-1final-wallet-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-alternate-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-request-uri-method-post",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-ignores-unusable-encryption-key",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-fewer-claims-than-available",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-optional-credential-set",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-no-claims-in-dcql-query",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-signature",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-mismatched-client-id",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-redirect-uri-with-direct-post",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-nonce",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-client-id-prefix",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-unknown-transaction-data-type",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-required-non-matching-credential",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-claim-not-in-credential",
+     "result": "REVIEW"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vp-1final-wallet-test-plan",
+   "variant": "iso_mdl / x509_san_dns / direct_post / request_uri_signed / plain_vp (the mdoc format: the suite-issued PID mdoc, the CLI-wallet DCQL)",
+   "plan_id": "b2lgTWP9hEb4b",
+   "report": "conformance-report-b2lgTWP9hEb4b.zip",
+   "total": 16,
+   "passed": 16,
+   "modules": [
+    {
+     "module": "oid4vp-1final-wallet-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-alternate-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-request-uri-method-post",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-fewer-claims-than-available",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-optional-credential-set",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-no-claims-in-dcql-query",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-signature",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-mismatched-client-id",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-redirect-uri-with-direct-post",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-nonce",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-client-id-prefix",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-unknown-transaction-data-type",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-required-non-matching-credential",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-claim-not-in-credential",
+     "result": "REVIEW"
+    }
+   ]
+  },
+  {
+   "plan": "oid4vp-1final-wallet-haip-test-plan",
+   "variant": "sd_jwt_vc / eudi_pid / haip / direct_post.jwt (the anchor: the suite's own issuer chain)",
+   "plan_id": "je84pjys8xL9P",
+   "report": "conformance-report-je84pjys8xL9P.zip",
+   "total": 21,
+   "passed": 21,
+   "modules": [
+    {
+     "module": "oid4vp-1final-wallet-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-alternate-happy-flow",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-request-uri-method-post",
+     "result": "SKIPPED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-ignores-unusable-encryption-key",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-all-mandatory-claims",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-fewer-claims-than-available",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-optional-credential-set",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-no-claims-in-dcql-query",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-pid-claims-path-array-index",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-pid-claims-path-array-all-elements",
+     "result": "PASSED"
+    },
+    {
+     "module": "oid4vp-1final-wallet-pid-claims-path-object-member",
+     "result": "WARNING"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-signature",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-request-object-typ",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-mismatched-client-id",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-redirect-uri-with-direct-post",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-missing-nonce",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-invalid-client-id-prefix",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-unknown-transaction-data-type",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-required-non-matching-credential",
+     "result": "REVIEW"
+    },
+    {
+     "module": "oid4vp-1final-wallet-negative-test-claim-not-in-credential",
+     "result": "REVIEW"
+    }
+   ]
+  }
+ ]
+}

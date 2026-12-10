@@ -1,0 +1,89 @@
+{
+ "alias": "siros-wallet-vp-test",
+ "description": "OID4VP wallet conformance test for SIROS wallet",
+ "server": {
+  "authorization_endpoint": "openid4vp://"
+ },
+ "client": {
+  "client_id": "conformance.example.com",
+  "jwks": {
+   "keys": [
+    {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "HPtEYEEQNGcOGGtQXnm8VbbryWYOF7dlmTKcDwIxk60",
+     "y": "Knv02968XSiEmNSoGPaHX3LXl-boQztsK0DB46VhE68",
+     "d": "Z8iB5ltQ0Yf8Wyyafbmypw49VKegZLn2BBjzFzhMHGU",
+     "kid": "vp-verifier-key-1",
+     "use": "sig",
+     "alg": "ES256",
+     "x5c": [
+      "MIIBvjCCAWOgAwIBAgIUfw4in2xbbaO4BRVzCMJ9jcx+MYUwCgYIKoZIzj0EAwIwIjEgMB4GA1UEAwwXY29uZm9ybWFuY2UuZXhhbXBsZS5jb20wHhcNMjYwNTE1MDc1MzQ1WhcNMjcwNTE1MDc1MzQ1WjAiMSAwHgYDVQQDDBdjb25mb3JtYW5jZS5leGFtcGxlLmNvbTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBz7RGBBEDRnDhhrUF55vFW268lmDhe3ZZkynA8CMZOtKnv02968XSiEmNSoGPaHX3LXl+boQztsK0DB46VhE6+jdzB1MB0GA1UdDgQWBBR/zA7h3+ikKBoa3jyMiSX7sFdkyzAfBgNVHSMEGDAWgBR/zA7h3+ikKBoa3jyMiSX7sFdkyzAPBgNVHRMBAf8EBTADAQH/MCIGA1UdEQQbMBmCF2NvbmZvcm1hbmNlLmV4YW1wbGUuY29tMAoGCCqGSM49BAMCA0kAMEYCIQC4lhxwiQy3+GPtzdQW9IlDSrQoEnncom6YsKZ3izHuIgIhAKZIjNYWTG0xIpFrS4DVkvo1qiV9kNf1Qvp8StOW6pEr"
+     ]
+    }
+   ]
+  },
+  "dcql": {
+   "credentials": [
+    {
+     "id": "eudi_pid",
+     "format": "dc+sd-jwt",
+     "meta": {
+      "vct_values": [
+       "urn:eudi:pid:1"
+      ]
+     },
+     "claims": [
+      {
+       "path": [
+        "given_name"
+       ]
+      },
+      {
+       "path": [
+        "family_name"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "credential": {
+  "trust_anchor_pem": "-----BEGIN CERTIFICATE-----\nMIIBeDCCAR+gAwIBAgIUXVxUTgQA2XXqA5Xf43YA1rh7gGIwCgYIKoZIzj0EAwIwEjEQMA4GA1UE\nAwwHVGVzdCBDQTAeFw0yNjA1MDExNjMzNDdaFw0yNzA1MDExNjMzNDdaMBIxEDAOBgNVBAMMB1Rl\nc3QgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARZRoBqflkSDAhD8fHM4l1cIYzxSFdUrsOP\nL0eZrZUCv9Ex3piyOqzFI/kDIL2mPOx/JfV2ccDsePxum3GEOK2ao1MwUTAdBgNVHQ4EFgQUioLf\nhPvMX1fG/W0x7O1v7/wXA3EwHwYDVR0jBBgwFoAUioLfhPvMX1fG/W0x7O1v7/wXA3EwDwYDVR0T\nAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNHADBEAiBHQhuXzlGKCoO6J5onPuutAXZh+zdaiKTkgJss\nwGm/MQIgW7FZ389cKZvQscdXgeUnv4nx0BAGOQjyGea4YfGiNpg=\n-----END CERTIFICATE-----\n",
+  "status_list_trust_anchor_pem": "-----BEGIN CERTIFICATE-----\nMIICPDCCAeGgAwIBAgIBATAKBggqhkjOPQQDAjCBhDELMAkGA1UEBhMCU0UxDTAL\nBgNVBAgMBFRlc3QxFTATBgNVBAcMDE1pbmkgVGVzdGluZzEZMBcGA1UECgwQTWlu\naSBXYWxsZXQgVGVzdDERMA8GA1UECwwIVGVzdCBQS0kxITAfBgNVBAMMGE1pbmkg\nV2FsbGV0IFRlc3QgUm9vdCBDQTAeFw0yNjExMDUxMTQ1NDFaFw0zNjExMDIxMTQ1\nNDFaMIGEMQswCQYDVQQGEwJTRTENMAsGA1UECAwEVGVzdDEVMBMGA1UEBwwMTWlu\naSBUZXN0aW5nMRkwFwYDVQQKDBBNaW5pIFdhbGxldCBUZXN0MREwDwYDVQQLDAhU\nZXN0IFBLSTEhMB8GA1UEAwwYTWluaSBXYWxsZXQgVGVzdCBSb290IENBMFkwEwYH\nKoZIzj0CAQYIKoZIzj0DAQcDQgAEMlb4JvbRsIMb2w9NgjmyX33S9uGN6tMXBTJ3\n3dG6WPCoOKCEJdFTpDt5TfjRvsdmciHHx5gnQHDWACqj6WF4raNCMEAwDwYDVR0T\nAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFCia7ZU+b6RnD8vY\n4jYKTRNGghQJMAoGCCqGSM49BAMCA0kAMEYCIQDE2IU1MILMvsqfbeB2x5vlq/sQ\nHvYLjV9uhF3yf3imRgIhAJ5Xdjain/tRMc538YS7xshBIcrjeGby3o2lGOx1K1at\n-----END CERTIFICATE-----\n"
+ },
+ "client2": {
+  "client_id": "conformance.example.com",
+  "jwks": {
+   "keys": [
+    {
+     "kty": "EC",
+     "crv": "P-256",
+     "x": "MTP2vhYbxELUHZ-D9W7_amy7HWW6rmzeskDJSMwmLmU",
+     "y": "GnIV_qKVMpTI-Z0FW3ZznqYKW6UFk0U1jK677szJ8Js",
+     "d": "2jQRnhrJpcq_s4hKbLcnmzOkM7TK9LKLHGY90sB7VoI",
+     "kid": "vp-verifier-key-2",
+     "use": "sig",
+     "alg": "ES256",
+     "x5c": [
+      "MIICnzCCAkSgAwIBAgIUIg1V3u1Hpe/78E7B1W7rtXxzv8kwCgYIKoZIzj0EAwIwgYsxCzAJBgNVBAYTAlNFMQ0wCwYDVQQIDARUZXN0MRUwEwYDVQQHDAxNaW5pIFRlc3RpbmcxGTAXBgNVBAoMEE1pbmkgV2FsbGV0IFRlc3QxGTAXBgNVBAsMEFZlcmlmaWVyIFNpZ25pbmcxIDAeBgNVBAMMF2NvbmZvcm1hbmNlLmV4YW1wbGUuY29tMB4XDTI2MTEwOTIzMTc0MVoXDTI3MTEwOTIzMTc0MVowgYsxCzAJBgNVBAYTAlNFMQ0wCwYDVQQIDARUZXN0MRUwEwYDVQQHDAxNaW5pIFRlc3RpbmcxGTAXBgNVBAoMEE1pbmkgV2FsbGV0IFRlc3QxGTAXBgNVBAsMEFZlcmlmaWVyIFNpZ25pbmcxIDAeBgNVBAMMF2NvbmZvcm1hbmNlLmV4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMTP2vhYbxELUHZ+D9W7/amy7HWW6rmzeskDJSMwmLmUachX+opUylMj5nQVbdnOepgpbpQWTRTWMrrvuzMnwm6OBgzCBgDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwIgYDVR0RBBswGYIXY29uZm9ybWFuY2UuZXhhbXBsZS5jb20wHQYDVR0OBBYEFDcqp4peLRDqIHjKsUWsAU6jEJQIMAoGCCqGSM49BAMCA0kAMEYCIQCTs26QDixUXEJsHFpwVDsVxQqNkAp/cvIQpCe8f6WY4gIhAKZ9/8kVkxKZC5ZWkeHjT3W4iQgowVDp9TekxpIRijqt"
+     ]
+    }
+   ]
+  },
+  "private_key": {
+   "kty": "EC",
+   "crv": "P-256",
+   "x": "MTP2vhYbxELUHZ-D9W7_amy7HWW6rmzeskDJSMwmLmU",
+   "y": "GnIV_qKVMpTI-Z0FW3ZznqYKW6UFk0U1jK677szJ8Js",
+   "d": "2jQRnhrJpcq_s4hKbLcnmzOkM7TK9LKLHGY90sB7VoI",
+   "kid": "vp-verifier-key-2",
+   "use": "sig",
+   "alg": "ES256",
+   "x5c": [
+    "MIICnzCCAkSgAwIBAgIUIg1V3u1Hpe/78E7B1W7rtXxzv8kwCgYIKoZIzj0EAwIwgYsxCzAJBgNVBAYTAlNFMQ0wCwYDVQQIDARUZXN0MRUwEwYDVQQHDAxNaW5pIFRlc3RpbmcxGTAXBgNVBAoMEE1pbmkgV2FsbGV0IFRlc3QxGTAXBgNVBAsMEFZlcmlmaWVyIFNpZ25pbmcxIDAeBgNVBAMMF2NvbmZvcm1hbmNlLmV4YW1wbGUuY29tMB4XDTI2MTEwOTIzMTc0MVoXDTI3MTEwOTIzMTc0MVowgYsxCzAJBgNVBAYTAlNFMQ0wCwYDVQQIDARUZXN0MRUwEwYDVQQHDAxNaW5pIFRlc3RpbmcxGTAXBgNVBAoMEE1pbmkgV2FsbGV0IFRlc3QxGTAXBgNVBAsMEFZlcmlmaWVyIFNpZ25pbmcxIDAeBgNVBAMMF2NvbmZvcm1hbmNlLmV4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMTP2vhYbxELUHZ+D9W7/amy7HWW6rmzeskDJSMwmLmUachX+opUylMj5nQVbdnOepgpbpQWTRTWMrrvuzMnwm6OBgzCBgDAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwIgYDVR0RBBswGYIXY29uZm9ybWFuY2UuZXhhbXBsZS5jb20wHQYDVR0OBBYEFDcqp4peLRDqIHjKsUWsAU6jEJQIMAoGCCqGSM49BAMCA0kAMEYCIQCTs26QDixUXEJsHFpwVDsVxQqNkAp/cvIQpCe8f6WY4gIhAKZ9/8kVkxKZC5ZWkeHjT3W4iQgowVDp9TekxpIRijqt"
+   ]
+  }
+ }
+}
