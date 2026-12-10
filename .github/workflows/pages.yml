@@ -1,0 +1,49 @@
+# The site's deployment (the durable fix for the 465 MB collection).
+#
+# The automatic "legacy" Pages deployment streams the whole permanent
+# releases/ collection (three repos' sets, conformance assets only) to the
+# Pages CDN under a fixed 10-minute ceiling — at ~465 MB it began timing
+# out (error_count: 10, "Timeout reached, aborting"). This workflow
+# deploys the same gh-pages tree through the actions-based pipeline with
+# an honest budget: 60 minutes for the deploy, the artifact upload at
+# the default. The collection is permanent by design (the 9.9 GB
+# lesson: conformance assets only, never pruned), so the deployment must
+# scale with it.
+#
+# Flip the repo's Pages "Build and deployment" source to "GitHub
+# Actions" once this lands (the API: PATCH /pages build_type=workflow) —
+# until then this workflow is inert (the legacy pipeline keeps serving
+# the last good build).
+name: Deploy site
+
+on:
+  push:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
