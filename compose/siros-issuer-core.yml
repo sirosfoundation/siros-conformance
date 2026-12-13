@@ -24,7 +24,9 @@ services:
     environment:
       - RUST_LOG=info
     healthcheck:
-      test: ["CMD", "curl", "-sf", "http://localhost:8080/healthz"]
+      # The issuer's own probe subcommand (issuer-core #83): the scratch
+      # image carries no curl — the binary probes its own /healthz.
+      test: ["CMD", "siros-issuer-service", "healthcheck"]
       interval: 5s
       timeout: 5s
       retries: 20
